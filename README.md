@@ -2,9 +2,11 @@
 
 # Lecturer Academic Portfolio
 
-### Olayiwola Charles Adesoba · Research · Teaching · Publications
+### Engr. O.C Adesoba · Research · Publications · Events · Teaching
 
-**A personal academic portfolio website, planned and built through the full Software Development Life Cycle (SDLC).**
+**A personal portfolio website for Engr. O.C Adesoba, showcasing publications, events, research and teaching, planned and built through the full Software Development Life Cycle (SDLC).**
+
+[ResearchGate profile](https://www.researchgate.net/profile/Olayiwola-Adesoba)
 
 *CPE 407 – Software Development · Coursework Project*
 
@@ -17,9 +19,9 @@
 
 1. [Project Overview](#project-overview)
 2. [Objectives](#objectives)
-3. [Design Inspiration](#design-inspiration)
-4. [Planned Site Structure](#planned-site-structure)
-5. [Publications](#publications)
+3. [Planned Site Structure](#planned-site-structure)
+4. [Publications](#publications)
+5. [Events](#events)
 6. [Research Areas](#research-areas)
 7. [SDLC Approach](#sdlc-approach)
 8. [Functional & Non-Functional Requirements](#functional--non-functional-requirements)
@@ -39,16 +41,17 @@
 
 ## Project Overview
 
-This repository holds the source code and documentation for an **academic portfolio website** for a university lecturer in Computer Engineering. The site will present the lecturer's biography, research interests, peer-reviewed publications, teaching, projects and contact details in one clean, professional, mobile-friendly place.
+This repository holds the source code and documentation for the **personal portfolio website of Engr. O.C Adesoba**, a lecturer in Computer Engineering. The site will bring together the lecturer's publications, events (trainings, workshops, conferences and talks), research interests, teaching, projects and contact details in one clean, professional, mobile-friendly place.
 
 The project is developed as coursework for **CPE 407 – Software Development**. Beyond producing a working website, the goal is to **demonstrate every phase of the SDLC** (requirements, design, implementation, testing, deployment and maintenance) with traceable artefacts in this repository.
 
 | Item | Detail |
 |---|---|
 | **Course** | CPE 407 – Software Development |
-| **Project type** | Academic portfolio website |
-| **Subject** | Olayiwola Charles Adesoba, Computer Engineering |
-| **Developer** | [@Olamidepy](https://github.com/Olamidepy) |
+| **Project type** | Personal portfolio website (publications, events, research) |
+| **Lecturer** | Engr. O.C Adesoba, Computer Engineering |
+| **ResearchGate** | [www.researchgate.net/profile/Olayiwola-Adesoba](https://www.researchgate.net/profile/Olayiwola-Adesoba) |
+| **Team lead** | Olamide ([@Olamidepy](https://github.com/Olamidepy)) |
 | **Current phase** | Phase 2: System Design |
 | **Status** | Phase 1 (Requirements) complete; Phase 2 (Design) in progress |
 
@@ -58,39 +61,11 @@ The project is developed as coursework for **CPE 407 – Software Development**.
 
 - **Showcase scholarship.** Present all publications with title, venue, year, co-authors and a direct link or DOI.
 - **Communicate expertise.** Make the lecturer's research areas (IoT, edge computing, deep learning, antennas & microwave imaging, digital technology adoption) clear within seconds of landing.
+- **Document events.** Record trainings, workshops, conferences and talks with dates, locations, partners and photos.
 - **Support students.** Give students one place to find courses taught, office hours and contact details.
 - **Invite collaboration.** Provide a clear path for researchers, industry partners and event organisers to get in touch.
 - **Be easy to maintain.** Adding a new publication should mean editing one data file, not HTML.
 - **Apply SDLC discipline.** Document each phase so the process is as visible as the product.
-
----
-
-## Design Inspiration
-
-The visual direction is inspired by **[timiokoya.com](https://timiokoya.com/)**, a researcher/engineer/educator portfolio. Patterns we plan to adapt (not copy):
-
-| Pattern on reference site | How we will adapt it |
-|---|---|
-| Hero with name, one-line role and two calls to action ("Get in Touch", "Read Full Bio") | Hero with name, title (Lecturer, Computer Engineering), short positioning line and two CTAs |
-| Credentials list directly under the intro | Degrees and institutional affiliation under the hero |
-| "What I Do": numbered capability cards (01–05) | Numbered cards for research & teaching areas |
-| "Research & Recognition": publications listed as year · title · venue | Publication list with year, title, venue, co-authors, DOI and filter by topic/year |
-| Row of scholar profile links (Google Scholar, ORCID, ResearchGate) | Same row of academic profile links |
-| Highlights list (awards, grants, talks) | Highlights for awards, grants, supervision and talks |
-| Captioned photo gallery | Gallery of lectures, labs, conferences and student projects |
-| Closing "Let's Talk" CTA naming the audiences welcome | Contact CTA addressed to students, researchers and industry |
-| Footer with repeated nav and social links | Same, plus department and university info |
-
-**Improvements over the reference:**
-- A full, filterable **Publications** page with citation export (BibTeX / APA).
-- A dedicated **Teaching** section (courses, timetable, resources), which the reference home page lacks.
-- No leftover placeholder content in production.
-- Light / dark mode and accessibility built in from the start.
-
-**Proposed visual language** (to be finalised in the design phase):
-- Clean, academic, lots of whitespace; small uppercase "eyebrow" labels above section headings.
-- Serif display font for headings, sans-serif for body text.
-- Restrained palette: deep navy / academic blue accent, neutral greys, one highlight colour.
 
 ---
 
@@ -104,8 +79,9 @@ Home
 ├── Publications ─────── filterable list, DOIs, citation export
 ├── Teaching ─────────── courses (e.g. CPE modules), resources, office hours
 ├── Projects ─────────── research & student projects, lab work
-├── Highlights ───────── awards, grants, talks, supervision
-├── Gallery ──────────── captioned photos
+├── Events ───────────── trainings, workshops, conferences, talks
+├── Highlights ───────── awards, grants, supervision
+├── Gallery ──────────── captioned photos from events
 └── Contact ──────────── email, office address, form, academic profiles
 ```
 
@@ -117,8 +93,9 @@ Home
 | **Publications** | All 12+ publications, searchable and filterable | Must |
 | **Teaching** | Courses taught, course outlines, downloadable materials | Should |
 | **Projects** | Featured research projects with summaries and links | Should |
-| **Highlights** | Awards, grants, conference talks | Could |
-| **Gallery** | Photos from lectures, labs, conferences | Could |
+| **Events** | Trainings, workshops, conferences and talks with date, location, partners, summary and photos | Must |
+| **Highlights** | Awards, grants, supervision | Could |
+| **Gallery** | Photos from events, lectures and labs | Should |
 | **Contact** | Email, office location, contact form, Google Scholar / ORCID / ResearchGate links | Must |
 
 ---
@@ -165,6 +142,32 @@ The 12 publications supplied for the site. Details were read from each article p
 
 ---
 
+## Events
+
+Trainings, workshops, conferences and talks Engr. O.C Adesoba has taken part in. The site will give each event its own card with date, location, partners, a short summary and photos.
+
+| # | Event | Type | Location | Organisers / Sponsors | Date |
+|---|---|---|---|---|---|
+| 1 | Africa AI Upskilling Program: Train-the-Trainer | Training programme | Lagos, Nigeria | Sponsored by Google, in collaboration with AIM and FATE Foundation | *to confirm* |
+
+**Proposed event record schema** (`src/data/events.json`):
+
+```json
+{
+  "id": "africa-ai-upskilling-ttt",
+  "title": "Africa AI Upskilling Program: Train-the-Trainer",
+  "type": "training",
+  "location": "Lagos, Nigeria",
+  "date": "YYYY-MM-DD",
+  "partners": ["Google", "AIM", "FATE Foundation"],
+  "summary": "Short description of the programme and the lecturer's role.",
+  "images": ["/images/events/africa-ai-upskilling/1.jpg"],
+  "links": []
+}
+```
+
+---
+
 ## Research Areas
 
 Derived from the publication record:
@@ -194,7 +197,7 @@ flowchart LR
 ```
 
 ### 1. Requirements Analysis (Completed)
-- **Activities:** stakeholder interview with the lecturer; review of reference portfolios (timiokoya.com and other academic sites); collection of publications, bio, photos and course list.
+- **Activities:** stakeholder interview with the lecturer; review of other academic portfolios; collection of publications, events, bio, photos and course list.
 - **Deliverables:** `docs/requirements.md` (functional and non-functional requirements, user stories), content inventory.
 - **Example user stories:**
   - *As a student,* I want to see the courses my lecturer teaches and how to reach them, so that I can get help.
@@ -236,8 +239,9 @@ flowchart LR
 | FR-05 | The site shall list courses taught with code, title and semester. | Should |
 | FR-06 | The site shall provide a contact form that delivers messages to the lecturer's email. | Must |
 | FR-07 | The site shall link to academic profiles (Google Scholar, ORCID, ResearchGate, LinkedIn). | Must |
-| FR-08 | Content (publications, courses, projects) shall be editable through structured data files. | Must |
+| FR-08 | Content (publications, events, courses, projects) shall be editable through structured data files. | Must |
 | FR-09 | The site shall provide a downloadable CV (PDF). | Should |
+| FR-10 | The site shall list events with date, location, partners, summary and photos. | Must |
 
 ### Non-Functional Requirements
 
@@ -303,6 +307,7 @@ CPE407--Portfolio-Exploration/
 │   │   ├── about/
 │   │   ├── research/
 │   │   ├── publications/
+│   │   ├── events/
 │   │   ├── teaching/
 │   │   ├── projects/
 │   │   └── contact/
@@ -310,6 +315,7 @@ CPE407--Portfolio-Exploration/
 │   ├── data/
 │   │   ├── profile.json
 │   │   ├── publications.json
+│   │   ├── events.json
 │   │   ├── courses.json
 │   │   └── projects.json
 │   ├── lib/                     # helpers (citation formatting, filtering)
@@ -415,7 +421,10 @@ Information still needed from the lecturer:
 - [ ] Current position, department and office location
 - [ ] Courses taught (codes, titles, semesters)
 - [ ] Confirmed details for publications 1, 4, 6, 7 and 11
-- [ ] Google Scholar, ORCID, ResearchGate and LinkedIn links
+- [x] ResearchGate profile
+- [ ] Google Scholar, ORCID and LinkedIn links
+- [ ] Date, role and photos for the Africa AI Upskilling Train-the-Trainer programme
+- [ ] Other events (workshops, conferences, talks)
 - [ ] Awards, grants, memberships and talks
 - [ ] Project descriptions and images
 - [ ] Preferred contact email and CV (PDF)
@@ -440,12 +449,11 @@ Code in this repository is released under the [MIT License](LICENSE). Publicatio
 
 ## Acknowledgements
 
-- **Olayiwola Charles Adesoba**, for the content and guidance.
+- **Engr. O.C Adesoba**, for the content and guidance.
 - **CPE 407 – Software Development**, Department of Computer Engineering.
-- Design inspiration: [timiokoya.com](https://timiokoya.com/).
 
 <div align="center">
 
-**Built by [Olamide](https://github.com/Olamidepy) for CPE 407 – Software Development**
+**Built by team lead [Olamide](https://github.com/Olamidepy) for CPE 407 – Software Development**
 
 </div>
