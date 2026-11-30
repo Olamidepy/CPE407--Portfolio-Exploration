@@ -1,6 +1,6 @@
 <div align="center">
 
-# Lecturer Academic Portfolio
+# Academic Portfolio
 
 ### Engr. O.C Adesoba · Research · Publications · Events
 
