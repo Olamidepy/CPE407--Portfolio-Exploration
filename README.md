@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎓 Lecturer Academic Portfolio
+# Lecturer Academic Portfolio
 
 ### Olayiwola Charles Adesoba · Research · Teaching · Publications
 
@@ -8,40 +8,36 @@
 
 *CPE 407 – Software Development · Coursework Project*
 
-![Status](https://img.shields.io/badge/status-planning-blue)
-![SDLC Phase](https://img.shields.io/badge/SDLC-requirements%20%26%20design-orange)
-![Publications](https://img.shields.io/badge/publications-12-green)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 </div>
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-1. [Project Overview](#-project-overview)
-2. [Objectives](#-objectives)
-3. [Design Inspiration](#-design-inspiration)
-4. [Planned Site Structure](#-planned-site-structure)
-5. [Publications](#-publications)
-6. [Research Areas](#-research-areas)
-7. [SDLC Approach](#-sdlc-approach)
-8. [Functional & Non-Functional Requirements](#-functional--non-functional-requirements)
-9. [Proposed Tech Stack](#-proposed-tech-stack)
-10. [Proposed Folder Structure](#-proposed-folder-structure)
-11. [Getting Started](#-getting-started)
-12. [Git Workflow & Conventions](#-git-workflow--conventions)
-13. [Testing Strategy](#-testing-strategy)
-14. [Deployment Plan](#-deployment-plan)
-15. [Roadmap](#-roadmap)
-16. [Content Checklist](#-content-checklist)
-17. [Contributing](#-contributing)
-18. [License](#-license)
-19. [Acknowledgements](#-acknowledgements)
+1. [Project Overview](#project-overview)
+2. [Objectives](#objectives)
+3. [Design Inspiration](#design-inspiration)
+4. [Planned Site Structure](#planned-site-structure)
+5. [Publications](#publications)
+6. [Research Areas](#research-areas)
+7. [SDLC Approach](#sdlc-approach)
+8. [Functional & Non-Functional Requirements](#functional--non-functional-requirements)
+9. [Proposed Tech Stack](#proposed-tech-stack)
+10. [Proposed Folder Structure](#proposed-folder-structure)
+11. [Getting Started](#getting-started)
+12. [Git Workflow & Conventions](#git-workflow--conventions)
+13. [Testing Strategy](#testing-strategy)
+14. [Deployment Plan](#deployment-plan)
+15. [Roadmap](#roadmap)
+16. [Content Checklist](#content-checklist)
+17. [Contributing](#contributing)
+18. [License](#license)
+19. [Acknowledgements](#acknowledgements)
 
 ---
 
-## 🧭 Project Overview
+## Project Overview
 
 This repository holds the source code and documentation for an **academic portfolio website** for a university lecturer in Computer Engineering. The site will present the lecturer's biography, research interests, peer-reviewed publications, teaching, projects and contact details in one clean, professional, mobile-friendly place.
 
@@ -53,12 +49,12 @@ The project is developed as coursework for **CPE 407 – Software Development**.
 | **Project type** | Academic portfolio website |
 | **Subject** | Olayiwola Charles Adesoba, Computer Engineering |
 | **Developer** | [@Olamidepy](https://github.com/Olamidepy) |
-| **Current phase** | Requirements gathering & design |
-| **Status** | 🟡 Planning (no site code yet) |
+| **Current phase** | Phase 2: System Design |
+| **Status** | Phase 1 (Requirements) complete; Phase 2 (Design) in progress |
 
 ---
 
-## 🎯 Objectives
+## Objectives
 
 - **Showcase scholarship.** Present all publications with title, venue, year, co-authors and a direct link or DOI.
 - **Communicate expertise.** Make the lecturer's research areas (IoT, edge computing, deep learning, antennas & microwave imaging, digital technology adoption) clear within seconds of landing.
@@ -69,7 +65,7 @@ The project is developed as coursework for **CPE 407 – Software Development**.
 
 ---
 
-## 🎨 Design Inspiration
+## Design Inspiration
 
 The visual direction is inspired by **[timiokoya.com](https://timiokoya.com/)**, a researcher/engineer/educator portfolio. Patterns we plan to adapt (not copy):
 
@@ -98,7 +94,7 @@ The visual direction is inspired by **[timiokoya.com](https://timiokoya.com/)**,
 
 ---
 
-## 🗺️ Planned Site Structure
+## Planned Site Structure
 
 ```
 Home
@@ -127,23 +123,23 @@ Home
 
 ---
 
-## 📚 Publications
+## Publications
 
-The 12 publications supplied for the site. Details were read from each article page where the page was reachable; rows marked **⚠️ to confirm** could not be read automatically and need their titles and details checked before launch.
+The 12 publications supplied for the site. Details were read from each article page where the page was reachable; rows marked **to confirm** could not be read automatically and need their titles and details checked before launch.
 
 | # | Year | Title | Authors | Venue | Link |
 |---|---|---|---|---|---|
-| 1 | — | ⚠️ *to confirm* | — | ITEGAM – Journal of Engineering and Technology for Industrial Applications (ITEGAM-JETIA) | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/860/564) |
+| 1 | — | *to confirm* | — | ITEGAM – Journal of Engineering and Technology for Industrial Applications (ITEGAM-JETIA) | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/860/564) |
 | 2 | 2024 | Investigations on Input Impedance and Radiation Pattern of a UWB Antenna for Microwave Imaging | O. C. Adesoba et al. | Qeios (preprint) | [DOI: 10.32388/I6HHU2](https://doi.org/10.32388/I6HHU2) |
 | 3 | 2024 | Digital Technology Adoption and Performance of Small and Medium Enterprises in Food, Drink and Beverages Industries in Ondo State, Nigeria | A. A. Taiwo, **O. C. Adesoba**, A. A. Kayode | Akungba Journal of Management, 6(1) | [View](https://ajm.org.ng/ajm-journal-archives/volume-6-issue-1/digital-technology-adoption-and-performance-of-small-and-medium-enterprises-in-food-drink-and-beverages-industries-in-ondo-state-nigeria/) |
-| 4 | — | ⚠️ *to confirm* | — | ITEGAM-JETIA | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/1305/940) |
+| 4 | — | *to confirm* | — | ITEGAM-JETIA | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/1305/940) |
 | 5 | 2025 | IoT-Based Home Control System Using NodeMCU and Firebase | P. O. Ayeni, **O. C. Adesoba** | Journal of Edge Computing, 4(1), pp. 17–34 | [DOI: 10.55056/jec.814](https://doi.org/10.55056/jec.814) |
-| 6 | — | ⚠️ *to confirm* | — | IT Journal Research and Development (ITJRD), Universitas Islam Riau | [View](https://journal.uir.ac.id/index.php/ITJRD/article/view/22875/8519) |
-| 7 | — | ⚠️ *to confirm* | — | JAISM (Bilijipub) | [PDF](https://jaism.bilijipub.com/article_242126_d32a856fa7597f7843aa56ff9914c04c.pdf) |
+| 6 | — | *to confirm* | — | IT Journal Research and Development (ITJRD), Universitas Islam Riau | [View](https://journal.uir.ac.id/index.php/ITJRD/article/view/22875/8519) |
+| 7 | — | *to confirm* | — | JAISM (Bilijipub) | [PDF](https://jaism.bilijipub.com/article_242126_d32a856fa7597f7843aa56ff9914c04c.pdf) |
 | 8 | 2026 | An Ensemble-Based Framework for Detecting Fake News and Mitigating Digital Misinformation | W. Lawal, U. Lawal, I. A. Makinde, … , **O. C. Adesoba** (19 authors) | FUTA Journal of Engineering and Engineering Technology, 20 (Special), pp. 135–151 | [DOI: 10.51459/futajeet.2026.20.special.579](https://doi.org/10.51459/futajeet.2026.20.special.579) |
 | 9 | 2026 | Tomato Leaf Disease Classification Using a Mobile-Integrated Deep Learning Framework Based on Custom CNN and ResNet50 Models | **O. C. Adesoba**, W. O. Apena, F. M. Dahunsi, A. M. Ajayi | International Journal of Synergy in Engineering and Technology, 7(2), pp. 59–74 | [View](https://tatiuc.edu.my/ijset/index.php/ijset/article/view/326/209) |
 | 10 | 2026 | MultiBranchFusionNet: A Lightweight Attention-Guided Dual-Branch Framework for Tomato Leaf Disease Classification Using Heterogeneous Field and Public Images | **O. C. Adesoba**, W. O. Apena, F. M. Dahunsi, A. M. Ajayi | AI Systems Engineering, 2(1) | [DOI: 10.64229/1k870c91](https://doi.org/10.64229/1k870c91) |
-| 11 | — | ⚠️ *to confirm* | — | Journal hosted on ejManager | [PDF](https://www.ejmanager.com/fulltextpdf.php?mno=328623) |
+| 11 | — | *to confirm* | — | Journal hosted on ejManager | [PDF](https://www.ejmanager.com/fulltextpdf.php?mno=328623) |
 | 12 | 2026 | Real-Time Smart Waste Monitoring Using IoT Technologies | **O. C. Adesoba**, S. O. Falade | Journal of Edge Computing, 5(2), pp. 290–305 | [DOI: 10.55056/jec.1272](https://doi.org/10.55056/jec.1272) |
 
 > **Data source of truth:** in the build, publications will live in a single structured file (`src/data/publications.json`), and both this table and the website's Publications page will be generated from it.
@@ -169,7 +165,7 @@ The 12 publications supplied for the site. Details were read from each article p
 
 ---
 
-## 🔬 Research Areas
+## Research Areas
 
 Derived from the publication record:
 
@@ -183,7 +179,7 @@ Derived from the publication record:
 
 ---
 
-## 🔄 SDLC Approach
+## SDLC Approach
 
 The project follows an **iterative Waterfall–Agile hybrid**: phases are completed in order with sign-off artefacts (as the course requires), while implementation runs in short sprints with feedback from the lecturer.
 
@@ -197,7 +193,7 @@ flowchart LR
     F -. feedback .-> A
 ```
 
-### 1️⃣ Requirements Analysis
+### 1. Requirements Analysis (Completed)
 - **Activities:** stakeholder interview with the lecturer; review of reference portfolios (timiokoya.com and other academic sites); collection of publications, bio, photos and course list.
 - **Deliverables:** `docs/requirements.md` (functional and non-functional requirements, user stories), content inventory.
 - **Example user stories:**
@@ -205,29 +201,29 @@ flowchart LR
   - *As a researcher,* I want to browse and filter publications by topic and year, so that I can find relevant work and cite it.
   - *As the lecturer,* I want to add a new publication by editing one file, so that the site stays current without a developer.
 
-### 2️⃣ System Design
+### 2. System Design
 - **Activities:** sitemap and information architecture; low-fidelity wireframes; high-fidelity mock-ups (Figma); design tokens (colours, type scale, spacing); data model for publications/courses/projects.
 - **Deliverables:** `docs/design/` (sitemap, wireframes, style guide), data schemas.
 
-### 3️⃣ Implementation
+### 3. Implementation
 - **Activities:** scaffold project; build reusable components (Navbar, Hero, SectionHeader, PublicationCard, CourseCard, ProjectCard, Footer); wire content from JSON/Markdown; add responsive layout, dark mode, SEO metadata.
 - **Practices:** feature branches, conventional commits, pull-request reviews, linting and formatting on commit.
 
-### 4️⃣ Testing
+### 4. Testing
 - **Activities:** unit tests for data utilities; component tests; end-to-end tests of navigation, publication filtering and contact form; accessibility, performance and cross-browser checks; user acceptance test with the lecturer.
 - **Deliverables:** `docs/test-plan.md`, test reports, Lighthouse results.
 
-### 5️⃣ Deployment
+### 5. Deployment
 - **Activities:** CI pipeline (lint → test → build); deploy to a static host; configure custom domain and HTTPS; submit sitemap to search engines.
 - **Deliverables:** live URL, deployment guide.
 
-### 6️⃣ Maintenance
+### 6. Maintenance
 - **Activities:** add new publications and courses each semester; dependency updates; uptime and broken-link monitoring; analytics review.
 - **Deliverables:** `docs/maintenance.md`, changelog.
 
 ---
 
-## ✅ Functional & Non-Functional Requirements
+## Functional & Non-Functional Requirements
 
 ### Functional Requirements
 
@@ -258,9 +254,9 @@ flowchart LR
 
 ---
 
-## 🛠️ Proposed Tech Stack
+## Proposed Tech Stack
 
-> ⚠️ **Proposed only.** The final stack will be agreed during the design phase.
+> **Proposed only.** The final stack will be agreed during the design phase.
 
 | Layer | Option A (recommended) | Option B (simplest) |
 |---|---|---|
@@ -279,9 +275,9 @@ flowchart LR
 
 ---
 
-## 📁 Proposed Folder Structure
+## Proposed Folder Structure
 
-> ⚠️ **Proposed only.** Shown for Option A; will be adjusted once the stack is agreed.
+> **Proposed only.** Shown for Option A; will be adjusted once the stack is agreed.
 
 ```
 CPE407--Portfolio-Exploration/
@@ -329,7 +325,7 @@ CPE407--Portfolio-Exploration/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - [Git](https://git-scm.com/)
@@ -355,7 +351,7 @@ npm run build      # production build
 
 ---
 
-## 🌿 Git Workflow & Conventions
+## Git Workflow & Conventions
 
 - **Branches:** `main` (stable, deployable) · `develop` (integration) · `feature/<name>` · `fix/<name>` · `docs/<name>`
 - **Commits:** [Conventional Commits](https://www.conventionalcommits.org/), e.g.
@@ -367,7 +363,7 @@ npm run build      # production build
 
 ---
 
-## 🧪 Testing Strategy
+## Testing Strategy
 
 | Level | What is tested | Tool |
 |---|---|---|
@@ -381,7 +377,7 @@ npm run build      # production build
 
 ---
 
-## ☁️ Deployment Plan
+## Deployment Plan
 
 1. Push to `main` triggers GitHub Actions: **lint → test → build**.
 2. On success, the static build deploys automatically to **Vercel / Netlify** (or GitHub Pages).
@@ -390,10 +386,10 @@ npm run build      # production build
 
 ---
 
-## 🛣️ Roadmap
+## Roadmap
 
 - [x] **Phase 0: Setup**: create repository and project README
-- [ ] **Phase 1: Requirements**: interview lecturer, confirm content, finalise requirements doc
+- [x] **Phase 1: Requirements**: interview lecturer, confirm content, finalise requirements doc
 - [ ] **Phase 2: Design**: sitemap, wireframes, Figma mock-ups, style guide, agree tech stack
 - [ ] **Phase 3: Implementation**
   - [ ] Project scaffold and CI
@@ -409,7 +405,7 @@ npm run build      # production build
 
 ---
 
-## 📋 Content Checklist
+## Content Checklist
 
 Information still needed from the lecturer:
 
@@ -426,7 +422,7 @@ Information still needed from the lecturer:
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 This is a coursework project. Suggestions are welcome through Issues. For code changes:
 
@@ -436,13 +432,13 @@ This is a coursework project. Suggestions are welcome through Issues. For code c
 
 ---
 
-## 📄 License
+## License
 
 Code in this repository is released under the [MIT License](LICENSE). Publication content, biography and images belong to their respective authors and publishers and are used with permission.
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - **Olayiwola Charles Adesoba**, for the content and guidance.
 - **CPE 407 – Software Development**, Department of Computer Engineering.
