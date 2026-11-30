@@ -2,9 +2,9 @@
 
 # Lecturer Academic Portfolio
 
-### Engr. O.C Adesoba · Research · Publications · Events · Teaching
+### Engr. O.C Adesoba · Research · Publications · Events
 
-**A personal portfolio website for Engr. O.C Adesoba, showcasing publications, events, research and teaching, planned and built through the full Software Development Life Cycle (SDLC).**
+**A personal portfolio website for Engr. O.C Adesoba, showcasing publications, events and research, planned and built through the full Software Development Life Cycle (SDLC).**
 
 [ResearchGate profile](https://www.researchgate.net/profile/Olayiwola-Adesoba)
 
@@ -41,7 +41,7 @@
 
 ## Project Overview
 
-This repository holds the source code and documentation for the **personal portfolio website of Engr. O.C Adesoba**, a lecturer in Computer Engineering. The site will bring together the lecturer's publications, events (trainings, workshops, conferences and talks), research interests, teaching, projects and contact details in one clean, professional, mobile-friendly place.
+This repository holds the source code and documentation for the **personal portfolio website of Engr. O.C Adesoba**, a lecturer in Computer Engineering. The site will bring together the lecturer's publications, events (trainings, workshops, conferences and talks), research interests, projects and contact details in one clean, professional, mobile-friendly place.
 
 The project is developed as coursework for **CPE 407 – Software Development**. Beyond producing a working website, the goal is to **demonstrate every phase of the SDLC** (requirements, design, implementation, testing, deployment and maintenance) with traceable artefacts in this repository.
 
@@ -62,7 +62,6 @@ The project is developed as coursework for **CPE 407 – Software Development**.
 - **Showcase scholarship.** Present all publications with title, venue, year, co-authors and a direct link or DOI.
 - **Communicate expertise.** Make the lecturer's research areas (IoT, edge computing, deep learning, antennas & microwave imaging, digital technology adoption) clear within seconds of landing.
 - **Document events.** Record trainings, workshops, conferences and talks with dates, locations, partners and photos.
-- **Support students.** Give students one place to find courses taught, office hours and contact details.
 - **Invite collaboration.** Provide a clear path for researchers, industry partners and event organisers to get in touch.
 - **Be easy to maintain.** Adding a new publication should mean editing one data file, not HTML.
 - **Apply SDLC discipline.** Document each phase so the process is as visible as the product.
@@ -77,7 +76,6 @@ Home
 ├── About / Bio ──────── biography, education, positions held
 ├── Research Interests ─ numbered focus-area cards
 ├── Publications ─────── filterable list, DOIs, citation export
-├── Teaching ─────────── courses (e.g. CPE modules), resources, office hours
 ├── Projects ─────────── research & student projects, lab work
 ├── Events ───────────── trainings, workshops, conferences, talks
 ├── Highlights ───────── awards, grants, supervision
@@ -91,7 +89,6 @@ Home
 | **About** | Full biography, education, career history, professional memberships (e.g. COREN, NSE, IEEE) | Must |
 | **Research Interests** | IoT & edge computing, deep learning for agriculture, antennas & microwave imaging, information systems | Must |
 | **Publications** | All 12+ publications, searchable and filterable | Must |
-| **Teaching** | Courses taught, course outlines, downloadable materials | Should |
 | **Projects** | Featured research projects with summaries and links | Should |
 | **Events** | Trainings, workshops, conferences and talks with date, location, partners, summary and photos | Must |
 | **Highlights** | Awards, grants, supervision | Could |
@@ -197,19 +194,19 @@ flowchart LR
 ```
 
 ### 1. Requirements Analysis (Completed)
-- **Activities:** stakeholder interview with the lecturer; review of other academic portfolios; collection of publications, events, bio, photos and course list.
+- **Activities:** stakeholder interview with the lecturer; review of other academic portfolios; collection of publications, events, bio and photos.
 - **Deliverables:** `docs/requirements.md` (functional and non-functional requirements, user stories), content inventory.
 - **Example user stories:**
-  - *As a student,* I want to see the courses my lecturer teaches and how to reach them, so that I can get help.
+  - *As a visitor,* I want to see the trainings and events the lecturer has taken part in, so that I can understand their experience and impact.
   - *As a researcher,* I want to browse and filter publications by topic and year, so that I can find relevant work and cite it.
   - *As the lecturer,* I want to add a new publication by editing one file, so that the site stays current without a developer.
 
 ### 2. System Design
-- **Activities:** sitemap and information architecture; low-fidelity wireframes; high-fidelity mock-ups (Figma); design tokens (colours, type scale, spacing); data model for publications/courses/projects.
+- **Activities:** sitemap and information architecture; low-fidelity wireframes; high-fidelity mock-ups (Figma); design tokens (colours, type scale, spacing); data model for publications/events/projects.
 - **Deliverables:** `docs/design/` (sitemap, wireframes, style guide), data schemas.
 
 ### 3. Implementation
-- **Activities:** scaffold project; build reusable components (Navbar, Hero, SectionHeader, PublicationCard, CourseCard, ProjectCard, Footer); wire content from JSON/Markdown; add responsive layout, dark mode, SEO metadata.
+- **Activities:** scaffold project; build reusable components (Navbar, Hero, SectionHeader, PublicationCard, EventCard, ProjectCard, Footer); wire content from JSON/Markdown; add responsive layout, dark mode, SEO metadata.
 - **Practices:** feature branches, conventional commits, pull-request reviews, linting and formatting on commit.
 
 ### 4. Testing
@@ -221,7 +218,7 @@ flowchart LR
 - **Deliverables:** live URL, deployment guide.
 
 ### 6. Maintenance
-- **Activities:** add new publications and courses each semester; dependency updates; uptime and broken-link monitoring; analytics review.
+- **Activities:** add new publications and events as they happen; dependency updates; uptime and broken-link monitoring; analytics review.
 - **Deliverables:** `docs/maintenance.md`, changelog.
 
 ---
@@ -236,12 +233,11 @@ flowchart LR
 | FR-02 | The site shall list all publications with title, authors, venue, year and link/DOI. | Must |
 | FR-03 | Users shall be able to filter publications by year and research area, and search by keyword. | Should |
 | FR-04 | Users shall be able to copy or download a citation (APA / BibTeX) for each publication. | Could |
-| FR-05 | The site shall list courses taught with code, title and semester. | Should |
+| FR-05 | The site shall list events with date, location, partners, summary and photos. | Must |
 | FR-06 | The site shall provide a contact form that delivers messages to the lecturer's email. | Must |
 | FR-07 | The site shall link to academic profiles (Google Scholar, ORCID, ResearchGate, LinkedIn). | Must |
-| FR-08 | Content (publications, events, courses, projects) shall be editable through structured data files. | Must |
+| FR-08 | Content (publications, events, projects) shall be editable through structured data files. | Must |
 | FR-09 | The site shall provide a downloadable CV (PDF). | Should |
-| FR-10 | The site shall list events with date, location, partners, summary and photos. | Must |
 
 ### Non-Functional Requirements
 
@@ -308,7 +304,6 @@ CPE407--Portfolio-Exploration/
 │   │   ├── research/
 │   │   ├── publications/
 │   │   ├── events/
-│   │   ├── teaching/
 │   │   ├── projects/
 │   │   └── contact/
 │   ├── components/              # Navbar, Hero, PublicationCard, Footer, ...
@@ -316,7 +311,6 @@ CPE407--Portfolio-Exploration/
 │   │   ├── profile.json
 │   │   ├── publications.json
 │   │   ├── events.json
-│   │   ├── courses.json
 │   │   └── projects.json
 │   ├── lib/                     # helpers (citation formatting, filtering)
 │   └── styles/
@@ -403,7 +397,7 @@ npm run build      # production build
   - [ ] Home & About
   - [ ] Research interests
   - [ ] Publications page with filters and citation export
-  - [ ] Teaching & Projects
+  - [ ] Events & Projects
   - [ ] Contact form
 - [ ] **Phase 4: Testing**: unit, E2E, accessibility, performance, UAT
 - [ ] **Phase 5: Deployment**: hosting, domain, SEO
@@ -419,7 +413,6 @@ Information still needed from the lecturer:
 - [ ] Full biography (short and long versions)
 - [ ] Education history (degrees, institutions, years)
 - [ ] Current position, department and office location
-- [ ] Courses taught (codes, titles, semesters)
 - [ ] Confirmed details for publications 1, 4, 6, 7 and 11
 - [x] ResearchGate profile
 - [ ] Google Scholar, ORCID and LinkedIn links
