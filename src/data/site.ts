@@ -22,6 +22,8 @@ export type Publication = {
   url: string;
   doi?: string;
   area: AreaKey;
+  /** Opening lines of the published abstract, shown faded in the list. */
+  preview?: string;
 };
 
 const PUBLICATION_LIST: Publication[] = [
@@ -33,16 +35,20 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.55056/jec.1272",
     doi: "10.55056/jec.1272",
     area: "smart",
+    preview:
+      "In many developing regions, traditional waste management methods face persistent challenges, such as fixed collection schedules, overflowing bins, environmental pollution, and high operational costs. To address these issues, this study presents a smart waste management system (SWMS) that uses Internet of Things (IoT) technologies for real-time monitoring and data-driven decision support. The system integrates an ESP32 microcontroller, an ultrasonic sensor, a GSM module, and a custom Android application.",
   },
   {
     year: 2026,
     title:
       "MultiBranchFusionNet: A Lightweight Attention-Guided Dual-Branch Framework for Tomato Leaf Disease Classification Using Heterogeneous Field and Public Images",
     authors: "O. C. Adesoba, W. O. Apena, F. M. Dahunsi, A. M. Ajayi",
-    venue: "AI Systems Engineering, 2(1)",
+    venue: "AI Systems Engineering, 2(1), 1 to 27",
     url: "https://doi.org/10.64229/1k870c91",
     doi: "10.64229/1k870c91",
     area: "ai",
+    preview:
+      "Tomato foliar diseases reduce yield, degrade fruit quality, and cause major economic losses, especially in regions such as Nigeria where diagnosis still relies largely on manual visual inspection. Although deep learning has improved automated plant disease recognition, many models are trained on controlled datasets that do not capture field variability. This study presents an attention-guided multi-branch transfer learning framework for tomato leaf disease classification.",
   },
   {
     year: 2026,
@@ -50,8 +56,10 @@ const PUBLICATION_LIST: Publication[] = [
       "Tomato Leaf Disease Classification Using a Mobile-Integrated Deep Learning Framework Based on Custom CNN and ResNet50 Models",
     authors: "O. C. Adesoba, W. O. Apena, F. M. Dahunsi, A. M. Ajayi",
     venue: "International Journal of Synergy in Engineering and Technology, 7(2), 59 to 74",
-    url: "https://tatiuc.edu.my/ijset/index.php/ijset/article/view/326/209",
+    url: "https://tatiuc.edu.my/ijset/index.php/ijset/article/view/326",
     area: "ai",
+    preview:
+      "Tomato leaf diseases pose a significant threat to crop productivity and require timely diagnosis to minimize yield losses and improve disease management. This study developed and validated a mobile-integrated deep learning framework for automated tomato leaf disease classification using a custom convolutional neural network (TDD-Net) and a fine-tuned ResNet50 model.",
   },
   {
     year: 2026,
@@ -61,14 +69,19 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.51459/futajeet.2026.20.special.579",
     doi: "10.51459/futajeet.2026.20.special.579",
     area: "integrity",
+    preview:
+      "Fake news is considered a serious threat to trust and stability in the digital age. To address this issue, a robust ensemble learning model comprising Naive Bayes, CNN-RNN, and fine-tuned BERT was proposed to detect fake news with improved accuracy and robustness.",
   },
   {
     year: 2025,
     title: "A Deep Learning Approach for Disease Detection in Maize Crops",
     authors: "O. C. Adesoba",
     venue: "IT Journal Research and Development, 10(1), 53 to 66",
-    url: "https://journal.uir.ac.id/index.php/ITJRD/article/view/22875/8519",
+    url: "https://doi.org/10.25299/itjrd.2025.22875",
+    doi: "10.25299/itjrd.2025.22875",
     area: "ai",
+    preview:
+      "Maize is a vital global food crop, yet its production faces significant threats from leaf diseases that compromise yield and quality. This research presents the development and deployment of a maize leaf disease classification model using convolutional neural networks with the MobileNetV2 architecture, trained on 12,000 maize leaf images across four classes.",
   },
   {
     year: 2025,
@@ -78,6 +91,8 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.55056/jec.814",
     doi: "10.55056/jec.814",
     area: "smart",
+    preview:
+      "Integrating Internet of Things (IoT) technology in home control systems has led to a significant advancement in the control and monitoring of home appliances and environmental conditions. This study presents the development of an IoT-based home control system that uses the NodeMCU ESP8266 microcontroller to manage several home appliances, connected to a Firebase real-time database.",
   },
   {
     year: 2024,
@@ -96,22 +111,30 @@ const PUBLICATION_LIST: Publication[] = [
     venue: "Akungba Journal of Management, 6(1), 167 to 179",
     url: "https://ajm.org.ng/ajm-journal-archives/volume-6-issue-1/digital-technology-adoption-and-performance-of-small-and-medium-enterprises-in-food-drink-and-beverages-industries-in-ondo-state-nigeria/",
     area: "adoption",
+    preview:
+      "This study focused on digital technology adoption and performance of SMEs in the food, drink and beverages industry in Ondo State, Nigeria. It was carried out in the most highly concentrated business areas in the state using a multi-stage sampling technique, with 400 questionnaires administered to workers and owner-managers.",
   },
   {
     year: 2023,
     title: "Directional UWB Antenna for Breast Cancer Detection",
     authors: "O. C. Adesoba",
-    venue: "ITEGAM Journal of Engineering and Technology for Industrial Applications",
-    url: "https://itegam-jetia.org/journal/index.php/jetia/en/article/view/860/564",
+    venue: "ITEGAM Journal of Engineering and Technology for Industrial Applications, 9(41), 15 to 31",
+    url: "https://doi.org/10.5935/jetia.v9i41.860",
+    doi: "10.5935/jetia.v9i41.860",
     area: "microwave",
+    preview:
+      "A simple and compact ultra-wideband (UWB) antenna is presented. The proposed antenna is fabricated on an FR4 printed circuit board with a rectangular aperture. Two models are presented, the difference being an additional ground plane added to obtain a uni-directional radiation pattern.",
   },
   {
     year: 2026,
     title: "Hybrid Deep Learning Models for Efficient Detection and Classification of Tomato Plant Leaf Diseases",
     authors: "O. C. Adesoba, W. O. Apena, F. M. Dahunsi, A. M. Ajayi",
     venue: "Journal of Artificial Intelligence and System Modelling, 4(01), 18 to 42",
-    url: "https://jaism.bilijipub.com/article_242126_d32a856fa7597f7843aa56ff9914c04c.pdf",
+    url: "https://doi.org/10.22034/jaism.2026.552056.1164",
+    doi: "10.22034/jaism.2026.552056.1164",
     area: "ai",
+    preview:
+      "Tomato production in Nigeria is severely affected by diseases such as bacterial spot, early blight, and yellow leaf curl virus, which reduce yields and impose economic burdens on farmers. This study develops a deep learning framework for automated detection and classification of nine common tomato diseases and healthy leaves, integrating transfer learning, ensemble learning, and knowledge distillation.",
   },
   {
     year: 2026,
@@ -126,8 +149,11 @@ const PUBLICATION_LIST: Publication[] = [
     title: "A Fingerprint-Based Attendance System for Improved Efficiency",
     authors: "O. C. Adesoba, I. M. Joseph",
     venue: "ITEGAM Journal of Engineering and Technology for Industrial Applications, 11(51), 9 to 19",
-    url: "https://itegam-jetia.org/journal/index.php/jetia/en/article/view/1305/940",
+    url: "https://doi.org/10.5935/jetia.v11i51.1305",
+    doi: "10.5935/jetia.v11i51.1305",
     area: "smart",
+    preview:
+      "This paper presents the design and implementation of a fingerprint-based attendance system to address challenges in lecture attendance monitoring in developing countries. Leveraging a handheld fingerprint sensor, the proposed system streamlines attendance recording, eliminating manual collection inefficiencies and enhancing record reliability.",
   },
 ];
 
