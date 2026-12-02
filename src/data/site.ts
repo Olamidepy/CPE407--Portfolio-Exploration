@@ -180,10 +180,9 @@ export const VIDEO = "v1796224790/IMG_6755";
 
 export const EMAIL = "ocadesoba@gmail.com";
 
-export type Profile = { name: string; handle: string; url: string; icon: "researchgate" | "scholar" | "linkedin" | "futa" | "instagram" | "facebook" | "gmail" };
+export type Profile = { name: string; handle: string; url: string; icon: "researchgate" | "scholar" | "linkedin" | "futa" | "instagram" | "facebook" };
 
 export const PROFILES: Profile[] = [
-  { name: "Gmail", handle: EMAIL, url: `mailto:${EMAIL}`, icon: "gmail" },
   { name: "ResearchGate", handle: "Olayiwola-Adesoba", url: "https://www.researchgate.net/profile/Olayiwola-Adesoba", icon: "researchgate" },
   { name: "Google Scholar", handle: "Citations", url: "https://scholar.google.com/citations?user=-TW3JmAAAAAJ&hl=en", icon: "scholar" },
   { name: "LinkedIn", handle: "olayiwola-adesoba", url: "https://www.linkedin.com/in/olayiwola-adesoba-aa049b63/", icon: "linkedin" },
