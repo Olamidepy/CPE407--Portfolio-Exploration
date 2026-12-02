@@ -2,9 +2,9 @@
 
 # Academic Portfolio
 
-### Engr. O.C Adesoba · Research · Publications · Events
+### Engr. O. C. Adesoba · Research · Publications · Events
 
-**A personal portfolio website for Engr. O.C Adesoba, showcasing publications, events and research, planned and built through the full Software Development Life Cycle (SDLC).**
+**A personal portfolio website for Engr. O. C. Adesoba, showcasing publications, events and research, planned and built through the full Software Development Life Cycle (SDLC).**
 
 [ResearchGate profile](https://www.researchgate.net/profile/Olayiwola-Adesoba)
 
@@ -41,7 +41,7 @@
 
 ## Project Overview
 
-This repository holds the source code and documentation for the **personal portfolio website of Engr. O.C Adesoba**, a lecturer in Computer Engineering. The site will bring together the lecturer's publications, events (trainings, workshops, conferences and talks), research interests, projects and contact details in one clean, professional, mobile-friendly place.
+This repository holds the source code and documentation for the **personal portfolio website of Engr. O. C. Adesoba**, a lecturer in Computer Engineering. The site will bring together the lecturer's publications, events (trainings, workshops, conferences and talks), research interests, projects and contact details in one clean, professional, mobile-friendly place.
 
 The project is developed as coursework for **CPE 407 – Software Development**. Beyond producing a working website, the goal is to **demonstrate every phase of the SDLC** (requirements, design, implementation, testing, deployment and maintenance) with traceable artefacts in this repository.
 
@@ -49,7 +49,7 @@ The project is developed as coursework for **CPE 407 – Software Development**.
 |---|---|
 | **Course** | CPE 407 – Software Development |
 | **Project type** | Personal portfolio website (publications, events, research) |
-| **Lecturer** | Engr. O.C Adesoba, Computer Engineering |
+| **Lecturer** | Engr. O. C. Adesoba, Computer Engineering |
 | **ResearchGate** | [www.researchgate.net/profile/Olayiwola-Adesoba](https://www.researchgate.net/profile/Olayiwola-Adesoba) |
 | **Team lead** | Olamide ([@Olamidepy](https://github.com/Olamidepy)) |
 | **Current phase** | Phase 3: Implementation |
@@ -141,7 +141,7 @@ The 12 publications supplied for the site. Details were read from each article p
 
 ## Events
 
-Trainings, workshops, conferences and talks Engr. O.C Adesoba has taken part in. The site will give each event its own card with date, location, partners, a short summary and photos.
+Trainings, workshops, conferences and talks Engr. O. C. Adesoba has taken part in. The site will give each event its own card with date, location, partners, a short summary and photos.
 
 | # | Event | Type | Location | Organisers / Sponsors | Date |
 |---|---|---|---|---|---|
@@ -469,7 +469,7 @@ Code in this repository is released under the [MIT License](LICENSE). Publicatio
 
 ## Acknowledgements
 
-- **Engr. O.C Adesoba**, for the content and guidance.
+- **Engr. O. C. Adesoba**, for the content and guidance.
 - **CPE 407 – Software Development**, Department of Computer Engineering.
 
 <div align="center">

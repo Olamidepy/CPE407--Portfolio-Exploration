@@ -46,7 +46,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-4 border-t border-white/[0.07] pt-8 text-sm text-neutral-600 md:flex-row md:items-center md:justify-between">
-          <span>&copy; {new Date().getFullYear()} Engr. O.C Adesoba</span>
+          <span>&copy; {new Date().getFullYear()} Engr. O. C. Adesoba</span>
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="self-start py-2 transition-colors hover:text-white">
             Back to top
           </button>

@@ -27,7 +27,7 @@ const TITLES: Record<string, string> = {
 function RouteEffects() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ? `${TITLES[pathname]} | Engr. O.C Adesoba` : "Engr. O.C Adesoba | Computer Engineering, FUTA";
+    document.title = TITLES[pathname] ? `${TITLES[pathname]} | Engr. O. C. Adesoba` : "Engr. O. C. Adesoba | Computer Engineering, FUTA";
     if (hash) {
       const el = document.getElementById(hash.slice(1));
       if (el) {

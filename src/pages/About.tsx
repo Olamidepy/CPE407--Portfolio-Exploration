@@ -37,7 +37,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
           <Reveal>
             <div className="sticky top-28 overflow-hidden rounded-3xl bg-neutral-900">
-              <img src={cld(HERO_IMAGE, "c_fill,g_auto,w_800,h_1000")} alt="Engr. O.C Adesoba" className="aspect-[4/5] w-full object-cover" />
+              <img src={cld(HERO_IMAGE, "c_fill,g_auto,w_800,h_1000")} alt="Engr. O. C. Adesoba" className="aspect-[4/5] w-full object-cover" />
               <div className="flex items-center justify-between border-t border-white/10 bg-neutral-950 px-5 py-4 text-sm">
                 <span className="text-neutral-400">Akure, Nigeria</span>
                 <span className="flex items-center gap-2 text-neutral-200">

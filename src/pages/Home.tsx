@@ -33,7 +33,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/[0.07] bg-neutral-900">
-              <img src={cld(HERO_IMAGE, "c_fill,g_face,w_800,h_1000")} alt="Engr. O.C Adesoba" loading="lazy" className="h-full w-full object-cover" />
+              <img src={cld(HERO_IMAGE, "c_fill,g_face,w_800,h_1000")} alt="Engr. O. C. Adesoba" loading="lazy" className="h-full w-full object-cover" />
               <span className="absolute top-0 left-0 h-1 w-24 bg-brand" aria-hidden />
             </div>
           </Reveal>

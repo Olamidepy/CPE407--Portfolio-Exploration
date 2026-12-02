@@ -171,7 +171,7 @@ export function Hero() {
             transition={{ duration: 1.1, ease, delay: 0.15 }}
             className="max-w-4xl text-[2.9rem] leading-[0.98] font-semibold text-white sm:text-7xl lg:text-[6.2rem]"
           >
-            Engr. O.C
+            Engr. O. C.
             <br />
             Adesoba
           </motion.h1>
