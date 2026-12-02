@@ -1,3 +1,4 @@
+import { Download } from "lucide-react";
 
 import { Reveal } from "@/components/motion";
 import { Eyebrow, PageHeader } from "@/components/SectionHeading";
@@ -65,6 +66,13 @@ export default function AboutPage() {
                 attendance, and deep learning models for crop disease and malaria risk. Engr. Adesoba is a co-inventor of Imole
                 De, a smart solar energy management system patented in Nigeria in 2025, and a registered engineer with COREN.
               </p>
+              <a
+                href="./Adesoba-CV.pdf"
+                download="Engr-O-C-Adesoba-CV.pdf"
+                className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand/90"
+              >
+                Download CV <Download className="size-4" />
+              </a>
             </Reveal>
 
             <div className="mt-20">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Reveal, ease, useMotion } from "@/components/motion";
@@ -186,6 +186,11 @@ export function Hero() {
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full border-white/25 bg-black/20 px-7 backdrop-blur-sm hover:bg-white/10">
               <Link to="/about">About the work</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full border-white/25 bg-black/20 px-7 backdrop-blur-sm hover:bg-white/10">
+              <a href="./Adesoba-CV.pdf" download="Engr-O-C-Adesoba-CV.pdf">
+                Download CV <Download />
+              </a>
             </Button>
           </Reveal>
         </div>
