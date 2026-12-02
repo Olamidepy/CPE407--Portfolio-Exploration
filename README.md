@@ -52,8 +52,8 @@ The project is developed as coursework for **CPE 407 – Software Development**.
 | **Lecturer** | Engr. O.C Adesoba, Computer Engineering |
 | **ResearchGate** | [www.researchgate.net/profile/Olayiwola-Adesoba](https://www.researchgate.net/profile/Olayiwola-Adesoba) |
 | **Team lead** | Olamide ([@Olamidepy](https://github.com/Olamidepy)) |
-| **Current phase** | Phase 2: System Design |
-| **Status** | Phase 1 (Requirements) complete; Phase 2 (Design) in progress |
+| **Current phase** | Phase 3: Implementation |
+| **Status** | First version of the site built as a static site (HTML, CSS, JavaScript) |
 
 ---
 
@@ -103,7 +103,7 @@ The 12 publications supplied for the site. Details were read from each article p
 
 | # | Year | Title | Authors | Venue | Link |
 |---|---|---|---|---|---|
-| 1 | — | *to confirm* | — | ITEGAM – Journal of Engineering and Technology for Industrial Applications (ITEGAM-JETIA) | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/860/564) |
+| 1 | — | Directional UWB Antenna for Breast Cancer Detection | *to confirm* | ITEGAM – Journal of Engineering and Technology for Industrial Applications (ITEGAM-JETIA) | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/860/564) |
 | 2 | 2024 | Investigations on Input Impedance and Radiation Pattern of a UWB Antenna for Microwave Imaging | O. C. Adesoba et al. | Qeios (preprint) | [DOI: 10.32388/I6HHU2](https://doi.org/10.32388/I6HHU2) |
 | 3 | 2024 | Digital Technology Adoption and Performance of Small and Medium Enterprises in Food, Drink and Beverages Industries in Ondo State, Nigeria | A. A. Taiwo, **O. C. Adesoba**, A. A. Kayode | Akungba Journal of Management, 6(1) | [View](https://ajm.org.ng/ajm-journal-archives/volume-6-issue-1/digital-technology-adoption-and-performance-of-small-and-medium-enterprises-in-food-drink-and-beverages-industries-in-ondo-state-nigeria/) |
 | 4 | — | *to confirm* | — | ITEGAM-JETIA | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/1305/940) |
@@ -339,15 +339,35 @@ git clone https://github.com/Olamidepy/CPE407--Portfolio-Exploration.git
 cd CPE407--Portfolio-Exploration
 ```
 
-### Run locally *(available after the implementation phase)*
+### Run locally
+
+The site is plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser, or serve the folder:
 
 ```bash
-npm install        # install dependencies
-npm run dev        # start dev server at http://localhost:3000
-npm run lint       # check code style
-npm test           # run unit tests
-npm run build      # production build
+python -m http.server 8000   # then open http://localhost:8000
 ```
+
+### Site files
+
+```
+index.html                         page markup and inline icon set
+assets/css/style.css               design tokens, layout, motion
+assets/js/data.js                  publications and gallery content
+assets/js/main.js                  interactions: reveals, filters, lightbox, motion toggle
+assets/img/                        favicon and patent certificate images
+assets/docs/                       patent certificate PDF
+```
+
+Photos and the event video are served from Cloudinary. Each image URL uses `f_auto,q_auto` so HEIC uploads arrive as JPG or WebP, and `c_fill,g_auto` for smart cropping.
+
+### Editing content
+
+- **Add a publication:** copy an entry in `PUBLICATIONS` inside `assets/js/data.js` and change the fields. Filters and counts update on their own.
+- **Add a photo:** upload it to Cloudinary and add an entry to `GALLERY` in the same file, with `set` set to `imole`, `abuja` or `lagos`.
+
+### Deploy to GitHub Pages
+
+Settings, then Pages, then deploy from the `main` branch root. The `.nojekyll` file keeps GitHub from processing the files.
 
 ---
 
@@ -390,15 +410,17 @@ npm run build      # production build
 
 - [x] **Phase 0: Setup**: create repository and project README
 - [x] **Phase 1: Requirements**: interview lecturer, confirm content, finalise requirements doc
-- [ ] **Phase 2: Design**: sitemap, wireframes, Figma mock-ups, style guide, agree tech stack
+- [x] **Phase 2: Design**: style guide, type (Barlow Condensed, Syne, DM Sans), colour palette, stack agreed (static HTML, CSS, JS)
 - [ ] **Phase 3: Implementation**
-  - [ ] Project scaffold and CI
-  - [ ] Layout: navbar, footer, theme
-  - [ ] Home & About
-  - [ ] Research interests
-  - [ ] Publications page with filters and citation export
-  - [ ] Events & Projects
-  - [ ] Contact form
+  - [x] Layout: navbar, footer, theme, motion toggle
+  - [x] Home & About
+  - [x] Research interests
+  - [x] Innovation & Patent (Imole De)
+  - [x] Publications with filters and search
+  - [x] Events and gallery
+  - [x] Contact via academic and social profiles
+  - [ ] Citation export
+  - [ ] CI
 - [ ] **Phase 4: Testing**: unit, E2E, accessibility, performance, UAT
 - [ ] **Phase 5: Deployment**: hosting, domain, SEO
 - [ ] **Phase 6: Maintenance**: content update process, changelog
