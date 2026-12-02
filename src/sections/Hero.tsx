@@ -172,33 +172,32 @@ export function Hero() {
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-8 md:px-4 md:pb-10">
           <Reveal delay={0.7} className="flex flex-col gap-8 border-t border-white/15 pt-8 md:flex-row md:items-end md:justify-between">
-            <div className="flex gap-10 sm:gap-14">
-              {STATS.map((s) => (
-                <div key={s.label}>
-                  <p className="text-3xl font-semibold tracking-tight text-white md:text-4xl">{s.value}</p>
-                  <p className="mt-1 text-sm text-neutral-400">{s.label}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-end gap-6">
+            <div className="flex flex-col gap-6">
+              <div className="flex gap-10 sm:gap-14">
+                {STATS.map((s) => (
+                  <div key={s.label}>
+                    <p className="text-3xl font-semibold tracking-tight text-white md:text-4xl">{s.value}</p>
+                    <p className="mt-1 text-sm text-neutral-400">{s.label}</p>
+                  </div>
+                ))}
+              </div>
               <div className="hidden md:block">
                 <SlideDots count={HERO_SLIDES.length} active={i} />
               </div>
-              <Link
-                to="/innovation"
-                className="group flex w-full items-center justify-between gap-5 rounded-2xl border border-white/15 bg-black/40 p-4 pl-5 backdrop-blur-xl transition-colors hover:bg-black/60 md:w-80"
-              >
-                <span>
-                  <span className="block text-xs text-neutral-400">Co-inventor</span>
-                  <span className="mt-0.5 block font-semibold text-white">Imole De</span>
-                  <span className="mt-0.5 block text-sm leading-snug text-neutral-400">Smart solar energy system, patented 2025</span>
-                </span>
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-black transition-transform duration-500 group-hover:rotate-45">
-                  <ArrowUpRight className="size-5" />
-                </span>
-              </Link>
             </div>
+
+            <Link
+              to="/innovation"
+              className="group flex items-center gap-4 self-start rounded-full border border-white/10 bg-black/40 py-2 pr-2 pl-5 backdrop-blur-xl transition-colors hover:border-brand/60 md:self-end md:translate-y-2"
+            >
+              <span className="text-sm leading-tight">
+                <span className="text-neutral-500">Co-inventor of </span>
+                <span className="font-medium text-white">Imole De</span>
+              </span>
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-black transition-transform duration-500 group-hover:rotate-45">
+                <ArrowUpRight className="size-4" />
+              </span>
+            </Link>
           </Reveal>
         </div>
 

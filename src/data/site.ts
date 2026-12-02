@@ -162,10 +162,10 @@ export const HERO_IMAGE = "v1796223840/IMG_5607.jpg";
 /* Photos the hero cycles through, in order. Swap IDs here to change them. */
 export const HERO_SLIDES = [
   HERO_IMAGE,
-  "v1796223838/IMG_3536",
-  "v1796223836/IMG_6437.JPG.jpg",
+  "v1796223838/IMG_6513",
+  "v1796223838/IMG_3527",
   "v1796223837/IMG_3249",
-  "v1796223840/IMG_6685",
+  "v1796223837/IMG_6472",
 ];
 export const VIDEO = "v1796224790/IMG_6755";
 
