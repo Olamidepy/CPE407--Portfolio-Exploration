@@ -178,6 +178,8 @@ export const HERO_SLIDES = [
 ];
 export const VIDEO = "v1796224790/IMG_6755";
 
+export const EMAIL = "ocadesoba@gmail.com";
+
 export type Profile = { name: string; handle: string; url: string; icon: "researchgate" | "scholar" | "linkedin" | "futa" | "instagram" | "facebook" };
 
 export const PROFILES: Profile[] = [

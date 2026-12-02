@@ -1,7 +1,9 @@
 import { Link } from "react-router";
 
 import { NAV_LINKS } from "@/components/Nav";
-import { PROFILES } from "@/data/site";
+import { Mail } from "lucide-react";
+
+import { EMAIL, PROFILES } from "@/data/site";
 
 export function Footer() {
   return (
@@ -14,6 +16,9 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-neutral-500">
               Department of Computer Engineering, Federal University of Technology, Akure, Ondo State, Nigeria.
             </p>
+            <a href={`mailto:${EMAIL}`} className="mt-4 inline-flex items-center gap-2 py-1.5 text-sm text-neutral-300 transition-colors hover:text-white">
+              <Mail className="size-4 text-brand" /> {EMAIL}
+            </a>
           </div>
           <nav aria-label="Pages">
             <p className="text-xs tracking-[0.2em] text-neutral-600 uppercase">Pages</p>
