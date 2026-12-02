@@ -3,15 +3,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { MapPin, Pause, Users, Volume2 } from "lucide-react";
 
 import { Reveal, ease, useMotion } from "@/components/motion";
-import { SectionHeading } from "@/components/SectionHeading";
 import { Lightbox } from "@/components/Lightbox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { GALLERY, SETS, VIDEO, type GallerySet } from "@/data/site";
+import { EVENTS, GALLERY, SETS, VIDEO, type GallerySet } from "@/data/site";
 import { cld, cldVideo } from "@/lib/cloudinary";
 import { cn } from "@/lib/utils";
 
-function EventVideo() {
+export function EventVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const { paused } = useMotion();
   const [inView, setInView] = useState(false);
@@ -70,92 +69,113 @@ function EventVideo() {
   );
 }
 
-export function Events() {
+export function EventCards() {
+  return (
+    <div className="grid gap-4 md:grid-cols-3">
+      {EVENTS.map((e, i) => (
+        <Reveal key={e.title} delay={i * 0.08}>
+          <article className="group h-full overflow-hidden rounded-3xl border border-white/[0.07] bg-neutral-950 transition-colors duration-500 hover:border-brand/60">
+            <div className="aspect-[4/3] overflow-hidden bg-neutral-900">
+              <img src={cld(e.image, "c_fill,g_auto,w_720,h_540")} alt={e.title} loading="lazy" className="photo h-full w-full object-cover group-hover:scale-105" />
+            </div>
+            <div className="p-6 md:p-7">
+              <p className="flex items-center gap-2 text-xs tracking-[0.15em] text-neutral-500 uppercase">
+                <span className="size-1.5 bg-brand" aria-hidden />
+                {e.kind}
+              </p>
+              <h3 className="mt-4 text-xl leading-snug text-white">{e.title}</h3>
+              <p className="mt-2 flex items-center gap-1.5 text-sm text-neutral-400">
+                <MapPin className="size-3.5" /> {e.place}
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-neutral-500">{e.text}</p>
+              <p className="mt-4 text-xs text-neutral-600">{e.partners}</p>
+            </div>
+          </article>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function LagosFeature() {
+  return (
+    <div className="grid items-center gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16">
+      <Reveal>
+        <EventVideo />
+      </Reveal>
+      <Reveal delay={0.1}>
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="outline" className="rounded-full border-white/10 px-3 py-1 font-normal text-neutral-400">
+            <MapPin /> Lagos, Nigeria
+          </Badge>
+          <Badge variant="outline" className="rounded-full border-brand/50 px-3 py-1 font-normal text-neutral-300">
+            <Users /> Train-the-Trainer
+          </Badge>
+        </div>
+        <h3 className="mt-6 text-3xl leading-tight text-white md:text-4xl">Africa AI Upskilling Program</h3>
+        <p className="mt-6 text-base leading-[1.85] text-neutral-400">{EVENTS[0].text}</p>
+        <p className="mt-6 text-sm text-neutral-500">Partners: {EVENTS[0].partners}</p>
+      </Reveal>
+    </div>
+  );
+}
+
+export function Gallery({ limit }: { limit?: number }) {
   const [set, setSet] = useState<"all" | GallerySet>("all");
   const [lb, setLb] = useState<number | null>(null);
-  const shots = GALLERY.filter((g) => set === "all" || g.set === set);
+  const shots = GALLERY.filter((g) => set === "all" || g.set === set).slice(0, limit);
   const lbItems = shots.map((s) => ({ src: cld(s.id, "c_limit,w_2000"), caption: s.caption }));
 
   return (
-    <section id="events" className="px-4 py-26 md:py-36">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="Events" title="Training and" muted="outreach" />
-
-        <div className="grid items-center gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16">
-          <Reveal>
-            <EventVideo />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="outline" className="rounded-full border-white/10 px-3 py-1 font-normal text-neutral-400">
-                <MapPin /> Lagos, Nigeria
-              </Badge>
-              <Badge variant="outline" className="rounded-full border-white/10 px-3 py-1 font-normal text-neutral-400">
-                <Users /> Train-the-Trainer
-              </Badge>
-            </div>
-            <h3 className="mt-6 text-3xl leading-tight text-white md:text-4xl">Africa AI Upskilling Program</h3>
-            <p className="mt-6 text-base leading-[1.85] text-neutral-400">
-              A Train-the-Trainer session sponsored by Google in collaboration with the AIM and Fate foundations. The program trains educators to teach practical AI skills in their
-              own institutions.
-            </p>
-            <p className="mt-6 text-sm text-neutral-500">Partners: Google, AIM Foundation, Fate Foundation</p>
-          </Reveal>
-        </div>
-
-        <div className="mt-24 flex flex-col justify-between gap-6 md:mt-30 md:flex-row md:items-end">
-          <Reveal>
-            <h3 className="text-3xl text-white md:text-4xl">Gallery</h3>
-          </Reveal>
-          <Reveal className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery">
-            {(Object.keys(SETS) as ("all" | GallerySet)[]).map((k) => (
-              <Button
-                key={k}
-                size="sm"
-                variant={set === k ? "default" : "outline"}
-                aria-pressed={set === k}
-                onClick={() => setSet(k)}
-                className={set === k ? "rounded-full px-4" : "rounded-full border-white/10 bg-transparent px-4 text-neutral-400"}
-              >
-                {SETS[k]}
-              </Button>
-            ))}
-          </Reveal>
-        </div>
-
-        <motion.div layout className="mt-8 grid auto-rows-[170px] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[230px] md:grid-cols-4 md:gap-4">
-          <AnimatePresence mode="popLayout">
-            {shots.map((s, i) => (
-              <motion.button
-                layout
-                key={s.id}
-                type="button"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.6, ease, delay: i * 0.03 }}
-                onClick={() => setLb(i)}
-                className={cn(
-                  "group relative overflow-hidden rounded-2xl bg-neutral-900 text-left",
-                  s.span === "wide" && "col-span-2",
-                  s.span === "tall" && "row-span-2"
-                )}
-              >
-                <img
-                  src={cld(s.id, s.span === "wide" ? "c_fill,g_auto,w_900,h_480" : s.span === "tall" ? "c_fill,g_auto,w_480,h_960" : "c_fill,g_auto,w_520,h_480")}
-                  alt={s.caption}
-                  loading="lazy"
-                  className="photo h-full w-full object-cover group-hover:scale-105"
-                />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 pt-10 text-xs text-neutral-200 transition-opacity duration-500 md:text-sm md:opacity-0 md:group-hover:opacity-100">
-                  {s.caption}
-                </span>
-              </motion.button>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </div>
+    <>
+      {!limit && (
+        <Reveal className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter gallery">
+          {(Object.keys(SETS) as ("all" | GallerySet)[]).map((k) => (
+            <Button
+              key={k}
+              size="sm"
+              variant={set === k ? "default" : "outline"}
+              aria-pressed={set === k}
+              onClick={() => setSet(k)}
+              className={set === k ? "rounded-full bg-brand px-4 text-white hover:bg-brand/90" : "rounded-full border-white/10 bg-transparent px-4 text-neutral-400"}
+            >
+              {SETS[k]}
+            </Button>
+          ))}
+        </Reveal>
+      )}
+      <motion.div layout className="grid auto-rows-[170px] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[230px] md:grid-cols-4 md:gap-4">
+        <AnimatePresence mode="popLayout">
+          {shots.map((s, i) => (
+            <motion.button
+              layout
+              key={s.id}
+              type="button"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.6, ease, delay: i * 0.03 }}
+              onClick={() => setLb(i)}
+              className={cn(
+                "group relative overflow-hidden rounded-2xl bg-neutral-900 text-left",
+                s.span === "wide" && "col-span-2",
+                s.span === "tall" && "row-span-2"
+              )}
+            >
+              <img
+                src={cld(s.id, s.span === "wide" ? "c_fill,g_auto,w_900,h_480" : s.span === "tall" ? "c_fill,g_auto,w_480,h_960" : "c_fill,g_auto,w_520,h_480")}
+                alt={s.caption}
+                loading="lazy"
+                className="photo h-full w-full object-cover group-hover:scale-105"
+              />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 pt-10 text-xs text-neutral-200 transition-opacity duration-500 md:text-sm md:opacity-0 md:group-hover:opacity-100">
+                {s.caption}
+              </span>
+            </motion.button>
+          ))}
+        </AnimatePresence>
+      </motion.div>
       <Lightbox items={lbItems} index={lb} onIndex={setLb} />
-    </section>
+    </>
   );
 }

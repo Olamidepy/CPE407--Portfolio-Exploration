@@ -4,7 +4,7 @@
   To add a photo, upload it to Cloudinary and add an entry to GALLERY.
 */
 
-export type AreaKey = "microwave" | "smart" | "ai" | "integrity" | "adoption" | "other";
+export type AreaKey = "microwave" | "smart" | "ai" | "integrity" | "adoption";
 
 export const AREAS: Record<AreaKey, string> = {
   microwave: "Microwave and antennas",
@@ -12,21 +12,19 @@ export const AREAS: Record<AreaKey, string> = {
   ai: "Artificial intelligence",
   integrity: "Information integrity",
   adoption: "Technology adoption",
-  other: "Other",
 };
 
 export type Publication = {
-  year: number | null;
+  year: number;
   title: string;
   authors: string;
   venue: string;
   url: string;
   doi?: string;
   area: AreaKey;
-  pending?: boolean;
 };
 
-export const PUBLICATIONS: Publication[] = [
+const PUBLICATION_LIST: Publication[] = [
   {
     year: 2026,
     title: "Real-Time Smart Waste Monitoring Using IoT Technologies",
@@ -58,7 +56,7 @@ export const PUBLICATIONS: Publication[] = [
   {
     year: 2026,
     title: "An Ensemble-Based Framework for Detecting Fake News and Mitigating Digital Misinformation",
-    authors: "W. Lawal, U. Lawal, I. A. Makinde, et al., O. C. Adesoba",
+    authors: "W. Lawal, U. Lawal, I. A. Makinde, K. B. Adedeji, B. T. Ayeni, O. F. Awe, et al., O. C. Adesoba",
     venue: "FUTA Journal of Engineering and Engineering Technology, 20 (Special), 135 to 151",
     url: "https://doi.org/10.51459/futajeet.2026.20.special.579",
     doi: "10.51459/futajeet.2026.20.special.579",
@@ -67,8 +65,8 @@ export const PUBLICATIONS: Publication[] = [
   {
     year: 2025,
     title: "A Deep Learning Approach for Disease Detection in Maize Crops",
-    authors: "O. C. Adesoba, et al.",
-    venue: "IT Journal Research and Development, Universitas Islam Riau",
+    authors: "O. C. Adesoba",
+    venue: "IT Journal Research and Development, 10(1), 53 to 66",
     url: "https://journal.uir.ac.id/index.php/ITJRD/article/view/22875/8519",
     area: "ai",
   },
@@ -84,7 +82,7 @@ export const PUBLICATIONS: Publication[] = [
   {
     year: 2024,
     title: "Investigations on Input Impedance and Radiation Pattern of a UWB Antenna for Microwave Imaging",
-    authors: "O. C. Adesoba, et al.",
+    authors: "O. C. Adesoba, R. O. Taiwo",
     venue: "Qeios (preprint)",
     url: "https://doi.org/10.32388/I6HHU2",
     doi: "10.32388/I6HHU2",
@@ -95,47 +93,46 @@ export const PUBLICATIONS: Publication[] = [
     title:
       "Digital Technology Adoption and Performance of Small and Medium Enterprises in Food, Drink and Beverages Industries in Ondo State, Nigeria",
     authors: "A. A. Taiwo, O. C. Adesoba, A. A. Kayode",
-    venue: "Akungba Journal of Management, 6(1)",
+    venue: "Akungba Journal of Management, 6(1), 167 to 179",
     url: "https://ajm.org.ng/ajm-journal-archives/volume-6-issue-1/digital-technology-adoption-and-performance-of-small-and-medium-enterprises-in-food-drink-and-beverages-industries-in-ondo-state-nigeria/",
     area: "adoption",
   },
   {
     year: 2023,
     title: "Directional UWB Antenna for Breast Cancer Detection",
-    authors: "O. C. Adesoba, et al.",
+    authors: "O. C. Adesoba",
     venue: "ITEGAM Journal of Engineering and Technology for Industrial Applications",
     url: "https://itegam-jetia.org/journal/index.php/jetia/en/article/view/860/564",
     area: "microwave",
   },
-  /* Titles for the three entries below are still being confirmed. */
   {
-    year: null,
-    title: "Article in ITEGAM-JETIA",
-    authors: "O. C. Adesoba, et al.",
-    venue: "ITEGAM Journal of Engineering and Technology for Industrial Applications",
-    url: "https://itegam-jetia.org/journal/index.php/jetia/en/article/view/1305/940",
-    area: "other",
-    pending: true,
-  },
-  {
-    year: null,
-    title: "Article in JAISM",
-    authors: "O. C. Adesoba, et al.",
-    venue: "Journal of Artificial Intelligence and System Modelling",
+    year: 2026,
+    title: "Hybrid Deep Learning Models for Efficient Detection and Classification of Tomato Plant Leaf Diseases",
+    authors: "O. C. Adesoba, W. O. Apena, F. M. Dahunsi, A. M. Ajayi",
+    venue: "Journal of Artificial Intelligence and System Modelling, 4(01), 18 to 42",
     url: "https://jaism.bilijipub.com/article_242126_d32a856fa7597f7843aa56ff9914c04c.pdf",
-    area: "other",
-    pending: true,
+    area: "ai",
   },
   {
-    year: null,
-    title: "Full-text journal article",
-    authors: "O. C. Adesoba, et al.",
-    venue: "Published via ejManager",
+    year: 2026,
+    title: "A Machine Learning-based Predictive Model for Enhanced Malaria Risk Assessment",
+    authors: "O. C. Adesoba",
+    venue: "European Journal of Computer Sciences and Informatics, 3(4)",
     url: "https://www.ejmanager.com/fulltextpdf.php?mno=328623",
-    area: "other",
-    pending: true,
+    area: "ai",
+  },
+  {
+    year: 2025,
+    title: "A Fingerprint-Based Attendance System for Improved Efficiency",
+    authors: "O. C. Adesoba, I. M. Joseph",
+    venue: "ITEGAM Journal of Engineering and Technology for Industrial Applications, 11(51), 9 to 19",
+    url: "https://itegam-jetia.org/journal/index.php/jetia/en/article/view/1305/940",
+    area: "smart",
   },
 ];
+
+/** Newest first. */
+export const PUBLICATIONS = [...PUBLICATION_LIST].sort((a, b) => b.year - a.year);
 
 export type GallerySet = "imole" | "abuja" | "lagos";
 
@@ -181,4 +178,89 @@ export const PROFILES: Profile[] = [
   { name: "FUTA", handle: "Staff profile", url: "https://cpe.futa.edu.ng/home/profile/5052", icon: "futa" },
   { name: "Instagram", handle: "@engr_hollayiwolar", url: "https://www.instagram.com/engr_hollayiwolar", icon: "instagram" },
   { name: "Facebook", handle: "Hollayiwolar", url: "https://web.facebook.com/Hollayiwolar", icon: "facebook" },
+];
+
+/* Scholarly metrics from Google Scholar, read 2 December 2026. Update by hand. */
+export const METRICS = { citations: 58, hIndex: 3, i10: 1, publications: 12, asOf: "December 2026" };
+
+export const EDUCATION = [
+  {
+    degree: "M.Sc. Wireless Mobile Communication Systems Engineering",
+    school: "University of Greenwich, United Kingdom",
+    years: "2013 to 2014",
+    note: "Graduated with Distinction",
+  },
+  {
+    degree: "B.Eng. Electrical and Electronics Engineering",
+    school: "Federal University of Technology, Akure",
+    years: "2005 to 2010",
+  },
+];
+
+export const EXPERIENCE = [
+  {
+    role: "Lecturer",
+    org: "Department of Computer Engineering, Federal University of Technology, Akure",
+    years: "2023 to present",
+    text: "Teaching, research and supervision in computer engineering, with research in communication engineering, smart systems and AI.",
+  },
+  {
+    role: "Senior System Programmer",
+    org: "Federal University of Technology, Akure",
+    years: "2023 to present",
+    text: "Systems and software support at the university.",
+  },
+  {
+    role: "System Programmer",
+    org: "Federal University of Technology, Akure",
+    years: "From 2020",
+    text: "Joined FUTA in July 2020.",
+  },
+];
+
+export const MEMBERSHIPS = [
+  { body: "Council for the Regulation of Engineering in Nigeria (COREN)", status: "Registered Electrical Engineer", year: "2024" },
+  { body: "Nigerian Society of Engineers (NSE)", status: "Registered Member", year: "2025" },
+  { body: "Institution of Engineering and Technology (IET)", status: "Member", year: "2013" },
+];
+
+export const SKILLS = [
+  "Communication engineering",
+  "Microwave and antenna design",
+  "CST Microwave Studio",
+  "Digital system design with VHDL",
+  "C programming",
+  "Operating systems",
+  "IoT and embedded systems",
+  "Deep learning",
+  "Software development life cycle",
+  "Research methods",
+  "Academic leadership",
+];
+
+export const EVENTS = [
+  {
+    title: "Africa AI Upskilling Program, Train-the-Trainer",
+    place: "Lagos, Nigeria",
+    kind: "Training",
+    partners: "Google, AIM Foundation, Fate Foundation",
+    text: "A Train-the-Trainer session sponsored by Google in collaboration with the AIM and Fate foundations. The program trains educators to teach practical AI skills in their own institutions.",
+    image: "v1796223840/IMG_6773.jpg",
+  },
+  {
+    title: "TETFund Innovation Program",
+    place: "Abuja, Nigeria",
+    kind: "Innovation program, 2024",
+    partners: "TETFund, Innov8 Tech Hub",
+    text: "A one-year program in which a FUTA team developed Imole De, a smart solar energy management system later patented in Nigeria.",
+    image: "v1796223837/IMG_3321.jpg",
+  },
+  {
+    title: "Imole De exhibition",
+    place: "Nigeria",
+    kind: "Exhibition",
+    partners: "FUTA innovation team",
+    text: "Imole De on display as a working smart solar energy management system.",
+    image: "v1796223839/IMG_4868",
+  },
 ];

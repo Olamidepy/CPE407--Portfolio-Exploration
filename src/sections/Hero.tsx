@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 
@@ -92,7 +93,7 @@ function SlideDots({ count, active }: { count: number; active: number }) {
   return (
     <div className="flex gap-1.5" aria-hidden>
       {Array.from({ length: count }).map((_, n) => (
-        <span key={n} className={cn("h-0.5 w-6 rounded-full transition-colors duration-700", n === active ? "bg-white" : "bg-white/25")} />
+        <span key={n} className={cn("h-0.5 w-6 rounded-full transition-colors duration-700", n === active ? "bg-brand" : "bg-white/25")} />
       ))}
     </div>
   );
@@ -161,10 +162,10 @@ export function Hero() {
 
           <Reveal delay={0.5} className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full px-7">
-              <a href="#publications">View publications</a>
+              <Link to="/publications">View publications</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full border-white/25 bg-black/20 px-7 backdrop-blur-sm hover:bg-white/10">
-              <a href="#about">About the work</a>
+              <Link to="/about">About the work</Link>
             </Button>
           </Reveal>
         </div>
@@ -184,8 +185,8 @@ export function Hero() {
               <div className="hidden md:block">
                 <SlideDots count={HERO_SLIDES.length} active={i} />
               </div>
-              <a
-                href="#innovation"
+              <Link
+                to="/innovation"
                 className="group flex w-full items-center justify-between gap-5 rounded-2xl border border-white/15 bg-black/40 p-4 pl-5 backdrop-blur-xl transition-colors hover:bg-black/60 md:w-80"
               >
                 <span>
@@ -196,7 +197,7 @@ export function Hero() {
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-black transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight className="size-5" />
                 </span>
-              </a>
+              </Link>
             </div>
           </Reveal>
         </div>
@@ -208,7 +209,7 @@ export function Hero() {
           {[...PARTNERS, ...PARTNERS].map((p, n) => (
             <span key={n} className="flex items-center gap-14 text-base whitespace-nowrap text-neutral-500 md:text-lg">
               {p}
-              <span className="size-1 rounded-full bg-neutral-700" />
+              <span className="size-1 bg-brand/70" />
             </span>
           ))}
         </div>
