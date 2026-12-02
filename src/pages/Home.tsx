@@ -141,9 +141,6 @@ export default function HomePage() {
           <div>
             <p className="text-sm text-white/70">Collaboration, supervision or speaking</p>
             <h2 className="mt-3 text-3xl leading-tight md:text-5xl">Let us work together.</h2>
-            <a href="mailto:ocadesoba@gmail.com" className="mt-4 inline-block py-1 text-base text-white/85 underline-offset-4 hover:underline md:text-lg">
-              ocadesoba@gmail.com
-            </a>
           </div>
           <Button asChild size="lg" className="rounded-full bg-black px-7 text-white hover:bg-neutral-900">
             <Link to="/contact">
