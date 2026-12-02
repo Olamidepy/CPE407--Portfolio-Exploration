@@ -120,11 +120,58 @@ export function LagosFeature() {
   );
 }
 
+type Span = { c: 1 | 2 | 4; r: 1 | 2 };
+
+/**
+ * Spans that tile a grid of `cols` columns with no holes, whatever the number of photos.
+ * Full blocks use an editorial pattern; the remainder is laid out to close the last row.
+ */
+function tile(n: number, cols: 2 | 4): Span[] {
+  const out: Span[] = [];
+  if (cols === 2) {
+    for (let i = 0; i < n; i++) out.push(i % 3 === 0 && !(i === n - 2) ? { c: 2, r: 1 } : { c: 1, r: 1 });
+    return out;
+  }
+  const blocks: Span[][] = [
+    [{ c: 2, r: 1 }, { c: 1, r: 2 }, { c: 1, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 1 }],
+    [{ c: 1, r: 2 }, { c: 1, r: 1 }, { c: 2, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 1 }],
+  ];
+  const full = Math.floor(n / 6);
+  for (let b = 0; b < full; b++) out.push(...blocks[b % 2]);
+  const rest: Record<number, Span[]> = {
+    0: [],
+    1: [{ c: 4, r: 1 }],
+    2: [{ c: 2, r: 1 }, { c: 2, r: 1 }],
+    3: [{ c: 2, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 1 }],
+    4: [{ c: 1, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 1 }],
+    5: [{ c: 2, r: 1 }, { c: 1, r: 1 }, { c: 1, r: 1 }, { c: 2, r: 1 }, { c: 2, r: 1 }],
+  };
+  out.push(...rest[n % 6]);
+  return out;
+}
+
+const MOBILE: Record<string, string> = { "1x1": "", "2x1": "col-span-2" };
+const DESKTOP: Record<string, string> = {
+  "1x1": "md:col-span-1 md:row-span-1",
+  "2x1": "md:col-span-2 md:row-span-1",
+  "4x1": "md:col-span-4 md:row-span-1",
+  "1x2": "md:col-span-1 md:row-span-2",
+};
+
+function crop(sp: Span) {
+  if (sp.r === 2) return "c_fill,g_auto,w_520,h_1000";
+  if (sp.c === 4) return "c_fill,g_auto,w_1600,h_460";
+  if (sp.c === 2) return "c_fill,g_auto,w_1000,h_480";
+  return "c_fill,g_auto,w_520,h_480";
+}
+
 export function Gallery({ limit }: { limit?: number }) {
   const [set, setSet] = useState<"all" | GallerySet>("all");
   const [lb, setLb] = useState<number | null>(null);
   const shots = GALLERY.filter((g) => set === "all" || g.set === set).slice(0, limit);
   const lbItems = shots.map((s) => ({ src: cld(s.id, "c_limit,w_2000"), caption: s.caption }));
+  const desk = tile(shots.length, 4);
+  const mob = tile(shots.length, 2);
 
   return (
     <>
@@ -144,7 +191,7 @@ export function Gallery({ limit }: { limit?: number }) {
           ))}
         </Reveal>
       )}
-      <motion.div layout className="grid auto-rows-[170px] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[230px] md:grid-cols-4 md:gap-4">
+      <motion.div layout className="grid auto-rows-[170px] grid-cols-2 gap-3 md:auto-rows-[230px] md:grid-cols-4 md:gap-4">
         <AnimatePresence mode="popLayout">
           {shots.map((s, i) => (
             <motion.button
@@ -158,12 +205,12 @@ export function Gallery({ limit }: { limit?: number }) {
               onClick={() => setLb(i)}
               className={cn(
                 "group relative overflow-hidden rounded-2xl bg-neutral-900 text-left",
-                s.span === "wide" && "col-span-2",
-                s.span === "tall" && "row-span-2"
+                MOBILE[`${mob[i].c}x${mob[i].r}`],
+                DESKTOP[`${desk[i].c}x${desk[i].r}`]
               )}
             >
               <img
-                src={cld(s.id, s.span === "wide" ? "c_fill,g_auto,w_900,h_480" : s.span === "tall" ? "c_fill,g_auto,w_480,h_960" : "c_fill,g_auto,w_520,h_480")}
+                src={cld(s.id, crop(desk[i]))}
                 alt={s.caption}
                 loading="lazy"
                 className="photo h-full w-full object-cover group-hover:scale-105"

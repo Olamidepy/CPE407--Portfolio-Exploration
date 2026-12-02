@@ -2,6 +2,7 @@
   All site content lives here.
   To add a publication, copy an entry in PUBLICATIONS and edit it.
   To add a photo, upload it to Cloudinary and add an entry to GALLERY.
+  The gallery lays photos out itself so the grid never has gaps.
 */
 
 export type AreaKey = "microwave" | "smart" | "ai" | "integrity" | "adoption";
@@ -22,8 +23,6 @@ export type Publication = {
   url: string;
   doi?: string;
   area: AreaKey;
-  /** Opening lines of the published abstract, shown faded in the list. */
-  preview?: string;
 };
 
 const PUBLICATION_LIST: Publication[] = [
@@ -35,8 +34,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.55056/jec.1272",
     doi: "10.55056/jec.1272",
     area: "smart",
-    preview:
-      "In many developing regions, traditional waste management methods face persistent challenges, such as fixed collection schedules, overflowing bins, environmental pollution, and high operational costs. To address these issues, this study presents a smart waste management system (SWMS) that uses Internet of Things (IoT) technologies for real-time monitoring and data-driven decision support. The system integrates an ESP32 microcontroller, an ultrasonic sensor, a GSM module, and a custom Android application.",
   },
   {
     year: 2026,
@@ -47,8 +44,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.64229/1k870c91",
     doi: "10.64229/1k870c91",
     area: "ai",
-    preview:
-      "Tomato foliar diseases reduce yield, degrade fruit quality, and cause major economic losses, especially in regions such as Nigeria where diagnosis still relies largely on manual visual inspection. Although deep learning has improved automated plant disease recognition, many models are trained on controlled datasets that do not capture field variability. This study presents an attention-guided multi-branch transfer learning framework for tomato leaf disease classification.",
   },
   {
     year: 2026,
@@ -58,8 +53,6 @@ const PUBLICATION_LIST: Publication[] = [
     venue: "International Journal of Synergy in Engineering and Technology, 7(2), 59 to 74",
     url: "https://tatiuc.edu.my/ijset/index.php/ijset/article/view/326",
     area: "ai",
-    preview:
-      "Tomato leaf diseases pose a significant threat to crop productivity and require timely diagnosis to minimize yield losses and improve disease management. This study developed and validated a mobile-integrated deep learning framework for automated tomato leaf disease classification using a custom convolutional neural network (TDD-Net) and a fine-tuned ResNet50 model.",
   },
   {
     year: 2026,
@@ -69,8 +62,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.51459/futajeet.2026.20.special.579",
     doi: "10.51459/futajeet.2026.20.special.579",
     area: "integrity",
-    preview:
-      "Fake news is considered a serious threat to trust and stability in the digital age. To address this issue, a robust ensemble learning model comprising Naive Bayes, CNN-RNN, and fine-tuned BERT was proposed to detect fake news with improved accuracy and robustness.",
   },
   {
     year: 2025,
@@ -80,8 +71,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.25299/itjrd.2025.22875",
     doi: "10.25299/itjrd.2025.22875",
     area: "ai",
-    preview:
-      "Maize is a vital global food crop, yet its production faces significant threats from leaf diseases that compromise yield and quality. This research presents the development and deployment of a maize leaf disease classification model using convolutional neural networks with the MobileNetV2 architecture, trained on 12,000 maize leaf images across four classes.",
   },
   {
     year: 2025,
@@ -91,8 +80,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.55056/jec.814",
     doi: "10.55056/jec.814",
     area: "smart",
-    preview:
-      "Integrating Internet of Things (IoT) technology in home control systems has led to a significant advancement in the control and monitoring of home appliances and environmental conditions. This study presents the development of an IoT-based home control system that uses the NodeMCU ESP8266 microcontroller to manage several home appliances, connected to a Firebase real-time database.",
   },
   {
     year: 2024,
@@ -102,8 +89,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.32388/I6HHU2",
     doi: "10.32388/I6HHU2",
     area: "microwave",
-    preview:
-      "Investigations carried out on the input impedance and radiation pattern of an ultra-wideband (UWB) antenna are presented in this study. The proposed antenna is fabricated on an FR4 printed circuit board with a rectangular aperture. The fundamental characteristics of the antenna, such as input impedance, return loss, radiation pattern, and realized gain, are obtained.",
   },
   {
     year: 2024,
@@ -113,8 +98,6 @@ const PUBLICATION_LIST: Publication[] = [
     venue: "Akungba Journal of Management, 6(1), 167 to 179",
     url: "https://ajm.org.ng/ajm-journal-archives/volume-6-issue-1/digital-technology-adoption-and-performance-of-small-and-medium-enterprises-in-food-drink-and-beverages-industries-in-ondo-state-nigeria/",
     area: "adoption",
-    preview:
-      "This study focused on digital technology adoption and performance of SMEs in the food, drink and beverages industry in Ondo State, Nigeria. It was carried out in the most highly concentrated business areas in the state using a multi-stage sampling technique, with 400 questionnaires administered to workers and owner-managers.",
   },
   {
     year: 2023,
@@ -124,8 +107,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.5935/jetia.v9i41.860",
     doi: "10.5935/jetia.v9i41.860",
     area: "microwave",
-    preview:
-      "A simple and compact ultra-wideband (UWB) antenna is presented. The proposed antenna is fabricated on an FR4 printed circuit board with a rectangular aperture. Two models are presented, the difference being an additional ground plane added to obtain a uni-directional radiation pattern.",
   },
   {
     year: 2026,
@@ -135,8 +116,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.22034/jaism.2026.552056.1164",
     doi: "10.22034/jaism.2026.552056.1164",
     area: "ai",
-    preview:
-      "Tomato production in Nigeria is severely affected by diseases such as bacterial spot, early blight, and yellow leaf curl virus, which reduce yields and impose economic burdens on farmers. This study develops a deep learning framework for automated detection and classification of nine common tomato diseases and healthy leaves, integrating transfer learning, ensemble learning, and knowledge distillation.",
   },
   {
     year: 2026,
@@ -146,8 +125,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://wisdomgale.com/ejcsi/?mno=328623",
     doi: "10.5455/EJCSI.20260722095601",
     area: "ai",
-    preview:
-      "Malaria remains a major public health challenge in sub-Saharan Africa, where access to diagnostic facilities is often limited. This study developed a symptom-based machine learning model to predict malaria risk and support early screening in low-resource settings, using 1,303 retrospective outpatient records from hospitals and primary health centres in southwestern Nigeria.",
   },
   {
     year: 2025,
@@ -157,8 +134,6 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.5935/jetia.v11i51.1305",
     doi: "10.5935/jetia.v11i51.1305",
     area: "smart",
-    preview:
-      "This paper presents the design and implementation of a fingerprint-based attendance system to address challenges in lecture attendance monitoring in developing countries. Leveraging a handheld fingerprint sensor, the proposed system streamlines attendance recording, eliminating manual collection inefficiencies and enhancing record reliability.",
   },
 ];
 
@@ -178,14 +153,17 @@ export type Shot = { id: string; set: GallerySet; caption: string; span?: "wide"
 
 export const GALLERY: Shot[] = [
   { id: "v1796223839/IMG_4775.jpg", set: "imole", caption: "Imole De, smart solar energy management system", span: "wide" },
-  { id: "v1796223839/IMG_4868", set: "imole", caption: "Imole De at the exhibition" },
   { id: "v1796223837/IMG_3321.jpg", set: "abuja", caption: "TETFund innovation program, Abuja, 2024", span: "tall" },
+  { id: "v1796223839/IMG_4868", set: "imole", caption: "Imole De at the exhibition" },
   { id: "v1796223837/IMG_3249", set: "abuja", caption: "TETFund innovation program, Abuja" },
   { id: "v1796223838/IMG_3536", set: "abuja", caption: "Abuja, 2024" },
-  { id: "v1796223840/IMG_6773.jpg", set: "lagos", caption: "Train-the-Trainer session, Lagos", span: "wide" },
-  { id: "v1796223840/IMG_6685", set: "lagos", caption: "Africa AI Upskilling Program, Lagos" },
+  { id: "v1796223838/IMG_3527", set: "abuja", caption: "TETFund innovation program, Abuja, 2024" },
   { id: "v1796223837/IMG_6471", set: "lagos", caption: "Trainers at the Lagos session", span: "tall" },
+  { id: "v1796223840/IMG_6685", set: "lagos", caption: "Africa AI Upskilling Program, Lagos" },
+  { id: "v1796223840/IMG_6773.jpg", set: "lagos", caption: "Train-the-Trainer session, Lagos", span: "wide" },
   { id: "v1796223836/IMG_6437.JPG.jpg", set: "lagos", caption: "Train-the-Trainer cohort, Lagos" },
+  { id: "v1796223838/IMG_6513", set: "lagos", caption: "Africa AI Upskilling Program, Lagos" },
+  { id: "v1796223837/IMG_6472", set: "lagos", caption: "At the Lagos session" },
 ];
 
 export const HERO_IMAGE = "v1796223840/IMG_5607.jpg";
