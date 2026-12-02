@@ -102,6 +102,8 @@ const PUBLICATION_LIST: Publication[] = [
     url: "https://doi.org/10.32388/I6HHU2",
     doi: "10.32388/I6HHU2",
     area: "microwave",
+    preview:
+      "Investigations carried out on the input impedance and radiation pattern of an ultra-wideband (UWB) antenna are presented in this study. The proposed antenna is fabricated on an FR4 printed circuit board with a rectangular aperture. The fundamental characteristics of the antenna, such as input impedance, return loss, radiation pattern, and realized gain, are obtained.",
   },
   {
     year: 2024,
@@ -140,9 +142,12 @@ const PUBLICATION_LIST: Publication[] = [
     year: 2026,
     title: "A Machine Learning-based Predictive Model for Enhanced Malaria Risk Assessment",
     authors: "O. C. Adesoba",
-    venue: "European Journal of Computer Sciences and Informatics, 3(4)",
-    url: "https://www.ejmanager.com/fulltextpdf.php?mno=328623",
+    venue: "European Journal of Computer Sciences and Informatics, 3(4), 240 to 269",
+    url: "https://wisdomgale.com/ejcsi/?mno=328623",
+    doi: "10.5455/EJCSI.20260722095601",
     area: "ai",
+    preview:
+      "Malaria remains a major public health challenge in sub-Saharan Africa, where access to diagnostic facilities is often limited. This study developed a symptom-based machine learning model to predict malaria risk and support early screening in low-resource settings, using 1,303 retrospective outpatient records from hospitals and primary health centres in southwestern Nigeria.",
   },
   {
     year: 2025,
