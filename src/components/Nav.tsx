@@ -50,7 +50,7 @@ export function Nav() {
         )}
       >
         <Link to="/" aria-label="Adesoba, home" className="shrink-0 transition-opacity hover:opacity-75">
-          <img src="./logo.png" alt="" width={720} height={120} className="h-[17px] w-auto md:h-[19px]" />
+          <img src="./logo.png?v=3" alt="" width={751} height={120} className="h-[17px] w-auto md:h-[19px]" />
         </Link>
 
         <div className="hidden items-center gap-0.5 lg:flex">
