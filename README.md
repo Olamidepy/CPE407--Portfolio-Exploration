@@ -357,10 +357,10 @@ index.html                  page shell, fonts, metadata
 src/App.tsx                 page layout
 src/sections/               Hero, About, Research, Innovation, Publications, Events, Contact
 src/components/ui/          shadcn/ui components (button, card, badge, input, separator, dialog)
-src/components/motion.tsx   scroll reveals, split headings and the pause motion setting
+src/components/motion.tsx   scroll reveals, split headings, reduced-motion support
 src/data/site.ts            publications, gallery, profile links
 src/lib/cloudinary.ts       Cloudinary URL helpers
-public/                     logo, favicon, Quera font, patent certificate
+public/                     logo, favicon, patent certificate
 ```
 
 Photos and the event video are served from Cloudinary with `f_auto,q_auto` (HEIC arrives as JPG, WebP or AVIF) and `c_fill,g_auto` for cropping. The hero portrait also uses `e_improve,e_sharpen`.
@@ -415,7 +415,7 @@ Photos and the event video are served from Cloudinary with `f_auto,q_auto` (HEIC
 
 - [x] **Phase 0: Setup**: create repository and project README
 - [x] **Phase 1: Requirements**: interview lecturer, confirm content, finalise requirements doc
-- [x] **Phase 2: Design**: black and grey palette, Quera and Poppins type, shadcn/ui, stack agreed (React, TypeScript, Vite)
+- [x] **Phase 2: Design**: black and grey palette, Poppins type, shadcn/ui, stack agreed (React, TypeScript, Vite)
 - [ ] **Phase 3: Implementation**
   - [x] Layout: navbar, footer, theme, motion toggle
   - [x] Home & About

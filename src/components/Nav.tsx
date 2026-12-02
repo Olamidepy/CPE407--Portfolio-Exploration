@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Pause, Play, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useMotion, ease } from "@/components/motion";
+import { ease } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -15,7 +15,6 @@ const LINKS = [
 ];
 
 export function Nav() {
-  const { paused, toggle } = useMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -75,17 +74,6 @@ export function Nav() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={toggle}
-            aria-pressed={paused}
-            aria-label={paused ? "Play motion" : "Pause motion"}
-            className="rounded-full text-neutral-400 hover:bg-white/5 hover:text-white"
-          >
-            {paused ? <Play /> : <Pause />}
-            <span className="hidden sm:inline">{paused ? "Play motion" : "Pause motion"}</span>
-          </Button>
           <Button asChild size="sm" className="hidden rounded-full px-4 md:inline-flex">
             <a href="#contact">Get in touch</a>
           </Button>
@@ -121,7 +109,7 @@ export function Nav() {
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.04 * i, duration: 0.4, ease }}
-                className="flex items-baseline justify-between rounded-2xl px-4 py-4 font-display text-2xl text-neutral-200 hover:bg-white/5"
+                className="flex items-baseline justify-between rounded-2xl px-4 py-4 font-display text-2xl font-semibold tracking-tight text-neutral-200 hover:bg-white/5"
               >
                 {l.label}
                 <span className="font-sans text-xs text-neutral-600">0{i + 1}</span>

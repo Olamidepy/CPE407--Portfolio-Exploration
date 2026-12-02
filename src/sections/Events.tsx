@@ -58,7 +58,7 @@ function EventVideo() {
         playsInline
         preload="none"
         poster={cldVideo(`${VIDEO}.jpg`, "so_2,f_auto,q_auto,c_fill,w_1280,h_720")}
-        className="h-full w-full object-cover grayscale-[0.35]"
+        className="h-full w-full object-cover"
       >
         <source src={cldVideo(`${VIDEO}.mp4`, "q_auto,c_limit,w_1280")} type="video/mp4" />
       </video>
@@ -77,7 +77,7 @@ export function Events() {
   const lbItems = shots.map((s) => ({ src: cld(s.id, "c_limit,w_2000"), caption: s.caption }));
 
   return (
-    <section id="events" className="px-4 py-32 md:py-44">
+    <section id="events" className="px-4 py-26 md:py-36">
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Events" title="Training and" muted="outreach" />
 
@@ -103,7 +103,7 @@ export function Events() {
           </Reveal>
         </div>
 
-        <div className="mt-28 flex flex-col justify-between gap-6 md:mt-36 md:flex-row md:items-end">
+        <div className="mt-24 flex flex-col justify-between gap-6 md:mt-30 md:flex-row md:items-end">
           <Reveal>
             <h3 className="text-3xl text-white md:text-4xl">Gallery</h3>
           </Reveal>
@@ -123,7 +123,7 @@ export function Events() {
           </Reveal>
         </div>
 
-        <motion.div layout className="mt-10 grid auto-rows-[170px] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[230px] md:grid-cols-4 md:gap-4">
+        <motion.div layout className="mt-8 grid auto-rows-[170px] grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[230px] md:grid-cols-4 md:gap-4">
           <AnimatePresence mode="popLayout">
             {shots.map((s, i) => (
               <motion.button
@@ -145,7 +145,7 @@ export function Events() {
                   src={cld(s.id, s.span === "wide" ? "c_fill,g_auto,w_900,h_480" : s.span === "tall" ? "c_fill,g_auto,w_480,h_960" : "c_fill,g_auto,w_520,h_480")}
                   alt={s.caption}
                   loading="lazy"
-                  className="mono-img h-full w-full object-cover group-hover:scale-105"
+                  className="photo h-full w-full object-cover group-hover:scale-105"
                 />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 pt-10 text-xs text-neutral-200 transition-opacity duration-500 md:text-sm md:opacity-0 md:group-hover:opacity-100">
                   {s.caption}

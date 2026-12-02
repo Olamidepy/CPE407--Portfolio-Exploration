@@ -30,7 +30,7 @@ export function Publications({ area, setArea }: { area: AreaKey | "all"; setArea
   ];
 
   return (
-    <section id="publications" className="px-4 py-32 md:py-44">
+    <section id="publications" className="px-4 py-26 md:py-36">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading eyebrow="Publications" title="Selected" muted="publications" className="mb-0 md:mb-0" />
@@ -47,7 +47,7 @@ export function Publications({ area, setArea }: { area: AreaKey | "all"; setArea
           </Reveal>
         </div>
 
-        <Reveal className="mt-12 mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter by research area">
+        <Reveal className="mt-10 mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by research area">
           {filters.map(([k, label, n]) => (
             <Button
               key={k}
@@ -79,7 +79,7 @@ export function Publications({ area, setArea }: { area: AreaKey | "all"; setArea
                   href={p.url}
                   target="_blank"
                   rel="noopener"
-                  className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 py-8 transition-colors md:grid-cols-[88px_1fr_auto] md:py-9"
+                  className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 py-7 transition-colors md:grid-cols-[88px_1fr_auto] md:py-8"
                 >
                   <span className="col-span-2 text-sm text-neutral-500 md:col-span-1 md:pt-1">
                     {p.year ?? <FileText className="size-4" aria-label="Year to be confirmed" />}
@@ -107,7 +107,7 @@ export function Publications({ area, setArea }: { area: AreaKey | "all"; setArea
         </ol>
         {rows.length === 0 && <p className="py-12 text-neutral-500">No publication matches that search.</p>}
 
-        <Reveal className="mt-14 flex flex-wrap gap-3">
+        <Reveal className="mt-10 flex flex-wrap gap-3">
           <Button asChild variant="outline" className="rounded-full border-white/15 bg-transparent px-5">
             <a href="https://scholar.google.com/citations?user=-TW3JmAAAAAJ&hl=en" target="_blank" rel="noopener">
               <BrandIcon icon="scholar" /> Google Scholar

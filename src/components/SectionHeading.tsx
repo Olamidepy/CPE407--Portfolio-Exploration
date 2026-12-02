@@ -24,14 +24,14 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-16 max-w-3xl md:mb-24", className)}>
+    <div className={cn("mb-12 max-w-3xl md:mb-20", className)}>
       <Reveal>
         <Eyebrow>{eyebrow}</Eyebrow>
       </Reveal>
-      <SplitText text={title} muted={muted} className="text-4xl leading-[1.08] md:text-6xl" />
+      <SplitText text={title} muted={muted} className="text-4xl leading-[1.05] md:text-[3.5rem]" />
       {intro && (
         <Reveal delay={0.15}>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-400 md:text-lg">{intro}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-400 md:text-lg">{intro}</p>
         </Reveal>
       )}
     </div>

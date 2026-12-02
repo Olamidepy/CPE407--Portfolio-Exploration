@@ -21,7 +21,7 @@ const RECOGNITION = [
 
 export function About() {
   return (
-    <section id="about" className="px-4 py-32 md:py-44">
+    <section id="about" className="px-4 py-26 md:py-36">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <Eyebrow>About</Eyebrow>
@@ -29,10 +29,10 @@ export function About() {
         <SplitText
           text="Work across communication engineering and applied computing,"
           muted="from antenna design to deep learning on mobile devices."
-          className="max-w-5xl text-3xl leading-[1.15] md:text-5xl lg:text-[3.4rem]"
+          className="max-w-5xl text-3xl leading-[1.12] md:text-5xl"
         />
 
-        <div className="mt-20 grid gap-16 md:mt-28 md:grid-cols-[1.15fr_0.85fr] md:gap-24">
+        <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-[1.15fr_0.85fr] md:gap-20">
           <Reveal className="space-y-6 text-base leading-[1.85] text-neutral-400 md:text-[17px]">
             <p>
               <span className="text-neutral-100">Engr. Olayiwola Charles Adesoba</span> is a lecturer and researcher in the
@@ -53,7 +53,7 @@ export function About() {
           <Reveal delay={0.1}>
             <dl className="border-t border-white/10">
               {DETAILS.map((d) => (
-                <div key={d.k} className="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-5 text-sm">
+                <div key={d.k} className="grid grid-cols-[120px_1fr] gap-4 border-b border-white/10 py-4 text-sm">
                   <dt className="text-neutral-500">{d.k}</dt>
                   <dd className="text-neutral-200">{d.v}</dd>
                 </div>
@@ -62,13 +62,13 @@ export function About() {
           </Reveal>
         </div>
 
-        <Separator className="my-24 md:my-32" />
+        <Separator className="my-20 md:my-26" />
 
-        <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {RECOGNITION.map((r, i) => (
             <Reveal key={r.title} delay={i * 0.08} className="group">
               <r.icon className="size-6 text-neutral-300 transition-transform duration-500 group-hover:-translate-y-1" strokeWidth={1.4} />
-              <h3 className="mt-6 text-lg text-white">{r.title}</h3>
+              <h3 className="mt-5 text-lg text-white">{r.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-neutral-500">{r.text}</p>
             </Reveal>
           ))}

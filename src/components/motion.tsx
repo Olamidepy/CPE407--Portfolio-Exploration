@@ -1,44 +1,30 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { MotionConfig, motion, type HTMLMotionProps } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
-type MotionState = { paused: boolean; toggle: () => void };
-const MotionCtx = createContext<MotionState>({ paused: false, toggle: () => {} });
+type MotionState = { paused: boolean };
+const MotionCtx = createContext<MotionState>({ paused: false });
 
-function initialPaused() {
-  if (typeof document === "undefined") return false;
-  return document.documentElement.classList.contains("no-motion");
-}
+const QUERY = "(prefers-reduced-motion: reduce)";
 
+/** Follows the visitor's reduced-motion setting. Animations switch off when it is on. */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  const [paused, setPaused] = useState(initialPaused);
+  const [paused, setPaused] = useState(() => typeof window !== "undefined" && window.matchMedia(QUERY).matches);
+
+  useEffect(() => {
+    const mq = window.matchMedia(QUERY);
+    const onChange = (e: MediaQueryListEvent) => setPaused(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("no-motion", paused);
   }, [paused]);
 
-  // Follow the OS setting until the visitor makes their own choice.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = (e: MediaQueryListEvent) => {
-      let saved: string | null = null;
-      try { saved = localStorage.getItem("oca-motion"); } catch { /* storage blocked */ }
-      if (saved === null) setPaused(e.matches);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  const toggle = useCallback(() => {
-    setPaused((p) => {
-      try { localStorage.setItem("oca-motion", p ? "on" : "off"); } catch { /* storage blocked */ }
-      return !p;
-    });
-  }, []);
-
   return (
-    <MotionCtx.Provider value={{ paused, toggle }}>
+    <MotionCtx.Provider value={{ paused }}>
       <MotionConfig reducedMotion={paused ? "always" : "never"}>{children}</MotionConfig>
     </MotionCtx.Provider>
   );
