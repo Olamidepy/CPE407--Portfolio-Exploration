@@ -6,10 +6,15 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, ease, useMotion } from "@/components/motion";
 import { HERO_SLIDES } from "@/data/site";
-import { cldSharp } from "@/lib/cloudinary";
+import { cldHero } from "@/lib/cloudinary";
 import { cn } from "@/lib/utils";
 
-const SLIDE_MS = 6000;
+const SLIDE_MS = 4000;
+const FADE_S = 0.9;
+
+const DESKTOP = "c_fill,g_auto,w_1920,h_1080";
+const MOBILE = "c_fill,g_auto,w_900,h_1600";
+const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
 
 const ROLES = [
   "Lecturer, Computer Engineering",
@@ -47,11 +52,16 @@ function useSlide() {
 function Slideshow({ i }: { i: number }) {
   const { paused } = useMotion();
 
-  // Warm the cache for the next photo so the crossfade never shows a blank frame.
+  // Load every slide once the first is up, so no crossfade ever lands on a blank frame.
   useEffect(() => {
-    const next = new Image();
-    next.src = cldSharp(HERO_SLIDES[(i + 1) % HERO_SLIDES.length], "c_fill,g_auto,w_1920,h_1080");
-  }, [i]);
+    const t = window.setTimeout(() => {
+      HERO_SLIDES.forEach((s) => {
+        const img = new Image();
+        img.src = cldHero(s, isMobile() ? MOBILE : DESKTOP);
+      });
+    }, 600);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const id = HERO_SLIDES[i];
   return (
@@ -63,19 +73,17 @@ function Slideshow({ i }: { i: number }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.8, ease: "easeInOut" }}
+          transition={{ duration: FADE_S, ease: "easeInOut" }}
         >
-          <source media="(max-width: 767px)" srcSet={cldSharp(id, "c_fill,g_auto,w_900,h_1600")} />
+          <source media="(max-width: 767px)" srcSet={cldHero(id, MOBILE)} />
           <motion.img
-            src={cldSharp(id, "c_fill,g_auto,w_1920,h_1080")}
-            srcSet={`${cldSharp(id, "c_fill,g_auto,w_1280,h_720")} 1280w, ${cldSharp(id, "c_fill,g_auto,w_1920,h_1080")} 1920w, ${cldSharp(id, "c_fill,g_auto,w_2560,h_1440")} 2560w`}
-            sizes="100vw"
+            src={cldHero(id, DESKTOP)}
             alt=""
             fetchPriority={i === 0 ? "high" : "auto"}
             className="h-full w-full object-cover"
-            initial={{ scale: 1.02 }}
-            animate={{ scale: paused ? 1.02 : 1.12 }}
-            transition={{ duration: (SLIDE_MS + 1800) / 1000, ease: "linear" }}
+            initial={{ scale: 1 }}
+            animate={{ scale: paused ? 1 : 1.15 }}
+            transition={{ duration: SLIDE_MS / 1000 + FADE_S, ease: "linear" }}
           />
         </motion.picture>
       </AnimatePresence>
@@ -89,11 +97,23 @@ function Slideshow({ i }: { i: number }) {
   );
 }
 
+/** One bar per slide; the active bar fills up over the slide's time on screen. */
 function SlideDots({ count, active }: { count: number; active: number }) {
+  const { paused } = useMotion();
   return (
     <div className="flex gap-1.5" aria-hidden>
       {Array.from({ length: count }).map((_, n) => (
-        <span key={n} className={cn("h-0.5 w-6 rounded-full transition-colors duration-700", n === active ? "bg-brand" : "bg-white/25")} />
+        <span key={n} className="relative h-[3px] w-8 overflow-hidden rounded-full bg-white/20">
+          {n === active && (
+            <motion.span
+              key={active}
+              className="absolute inset-y-0 left-0 bg-brand"
+              initial={{ width: paused ? "100%" : "0%" }}
+              animate={{ width: "100%" }}
+              transition={{ duration: paused ? 0 : SLIDE_MS / 1000, ease: "linear" }}
+            />
+          )}
+        </span>
       ))}
     </div>
   );
@@ -126,7 +146,7 @@ function TypedRole() {
   }, [len, deleting, role, paused]);
 
   return (
-    <p className="mt-6 flex h-8 items-center text-lg text-neutral-300 md:h-10 md:text-2xl" aria-label={ROLES.join(". ")}>
+    <p className="mt-6 flex min-h-8 items-center text-[17px] text-neutral-300 sm:text-lg md:min-h-10 md:text-2xl" aria-label={ROLES.join(". ")}>
       <span aria-hidden>{ROLES[role].slice(0, len)}</span>
       <span aria-hidden className={cn("ml-1 inline-block h-6 w-[2px] bg-white md:h-8", !paused && "animate-pulse")} />
     </p>
@@ -173,7 +193,7 @@ export function Hero() {
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-8 md:px-4 md:pb-10">
           <Reveal delay={0.7} className="border-t border-white/15 pt-8">
             <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-              <div className="flex gap-10 sm:gap-14">
+              <div className="flex gap-8 sm:gap-14">
                 {STATS.map((s) => (
                   <div key={s.label}>
                     <p className="text-3xl font-semibold tracking-tight text-white md:text-4xl">{s.value}</p>
@@ -195,7 +215,7 @@ export function Hero() {
                 </span>
               </Link>
             </div>
-            <div className="mt-6 hidden md:block">
+            <div className="mt-6">
               <SlideDots count={HERO_SLIDES.length} active={i} />
             </div>
           </Reveal>

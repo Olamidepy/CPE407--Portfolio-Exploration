@@ -15,7 +15,6 @@ export default function ResearchPage() {
           <ResearchRows />
         </div>
       </section>
-      <p className="mx-auto max-w-6xl px-4 pb-16 text-xs text-neutral-600">Illustrative photos from Unsplash.</p>
     </>
   );
 }

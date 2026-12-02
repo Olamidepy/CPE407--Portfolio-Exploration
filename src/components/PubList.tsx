@@ -25,11 +25,11 @@ export function PubList({ rows }: { rows: Publication[] }) {
               rel="noopener"
               className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 py-7 md:grid-cols-[88px_1fr_auto] md:py-8"
             >
-              <span className="col-span-2 flex items-center gap-2 text-sm text-neutral-500 md:col-span-1 md:items-start md:pt-1">
+              <span className="col-span-2 flex items-center gap-2 text-sm text-neutral-500 md:col-span-1 md:col-start-1 md:row-start-1 md:items-start md:pt-1">
                 <span className="size-1.5 rounded-full bg-brand md:mt-1.5" aria-hidden />
                 {p.year}
               </span>
-              <span>
+              <span className="col-start-1 row-start-2 md:col-start-2 md:row-start-1">
                 <span className="block text-base leading-snug font-normal text-neutral-100 transition-colors group-hover:text-white md:text-lg">
                   {p.title}
                 </span>
@@ -41,7 +41,7 @@ export function PubList({ rows }: { rows: Publication[] }) {
                   {p.doi && <Badge variant="outline" className="rounded-full border-white/10 font-normal text-neutral-500">DOI {p.doi}</Badge>}
                 </span>
               </span>
-              <span className="row-start-2 grid size-11 place-items-center self-start rounded-full border border-white/10 text-neutral-400 transition-all duration-500 group-hover:rotate-45 group-hover:border-brand group-hover:bg-brand group-hover:text-white md:row-start-auto">
+              <span className="col-start-2 row-start-2 grid size-11 place-items-center self-start rounded-full border border-white/10 text-neutral-400 transition-all duration-500 group-hover:rotate-45 group-hover:border-brand group-hover:bg-brand group-hover:text-white md:col-start-3 md:row-start-1">
                 <ArrowUpRight className="size-4" />
               </span>
             </a>

@@ -99,7 +99,7 @@ export function EventCards() {
 
 export function LagosFeature() {
   return (
-    <div className="grid items-center gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16">
+    <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
       <Reveal>
         <EventVideo />
       </Reveal>

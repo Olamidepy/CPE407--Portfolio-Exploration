@@ -49,7 +49,7 @@ export function Nav() {
           scrolled || pathname !== "/" ? "border-white/10 bg-neutral-950/80 shadow-2xl shadow-black/60 backdrop-blur-xl" : "border-white/5 bg-neutral-950/40 backdrop-blur-md"
         )}
       >
-        <Link to="/" aria-label="Adesoba, home" className="shrink-0 transition-opacity hover:opacity-75">
+        <Link to="/" aria-label="Adesoba, home" className="shrink-0 py-2 transition-opacity hover:opacity-75">
           <img src="./logo.png?v=3" alt="" width={751} height={120} className="h-[17px] w-auto md:h-[19px]" />
         </Link>
 

@@ -17,3 +17,8 @@ export function cldVideo(id: string, transforms = "q_auto") {
 export function cldSharp(id: string, transforms: string) {
   return `${CLOUD}/image/upload/${transforms}/e_improve,e_sharpen:80/f_auto,q_auto:best/${id}`;
 }
+
+/** Hero slides: sharpened, auto format and quality, sized for fast first paint. */
+export function cldHero(id: string, transforms: string) {
+  return `${CLOUD}/image/upload/${transforms}/e_sharpen:80/f_auto,q_auto/${id}`;
+}

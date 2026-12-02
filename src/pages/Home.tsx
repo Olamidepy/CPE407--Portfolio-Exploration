@@ -14,7 +14,7 @@ import { cld } from "@/lib/cloudinary";
 
 function MoreLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
-    <Link to={to} className="group inline-flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-white">
+    <Link to={to} className="group inline-flex shrink-0 items-center gap-2 py-1 text-sm whitespace-nowrap text-neutral-300 transition-colors hover:text-white">
       {children}
       <span className="grid size-8 place-items-center rounded-full border border-white/15 transition-colors group-hover:border-brand group-hover:bg-brand">
         <ArrowRight className="size-4" />
@@ -125,7 +125,7 @@ export default function HomePage() {
       {/* Gallery */}
       <section className="px-4 pb-24 md:pb-32">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-10 flex items-end justify-between gap-6">
+          <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading eyebrow="Gallery" title="In" muted="pictures" className="mb-0 md:mb-0" />
             <Reveal>
               <MoreLink to="/gallery">Open gallery</MoreLink>

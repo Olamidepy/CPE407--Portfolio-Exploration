@@ -7,10 +7,7 @@ import { Reveal, ease } from "@/components/motion";
 import { PUBLICATIONS, type AreaKey } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-/** Free Unsplash photos, served through Unsplash's own download link at a set width. */
-const unsplash = (id: string, w = 1400) => `https://unsplash.com/photos/${id}/download?w=${w}`;
-
-type Item = { key: AreaKey; title: string; short: string; text: string; photo: string; alt: string };
+type Item = { key: AreaKey; title: string; short: string; text: string; tags: string[] };
 
 export const RESEARCH_ITEMS: Item[] = [
   {
@@ -18,61 +15,61 @@ export const RESEARCH_ITEMS: Item[] = [
     title: "Microwave engineering and antennas",
     short: "UWB antennas for microwave imaging",
     text: "Ultra-wideband antenna design, with studies of input impedance and radiation pattern. The main application is microwave imaging for early breast cancer detection, using directional antennas modelled in CST Microwave Studio.",
-    photo: "xpb438CRUnU",
-    alt: "A dish antenna against a blue sky",
+    tags: ["UWB antennas", "Microwave imaging", "CST Microwave Studio", "Radiation pattern"],
   },
   {
     key: "smart",
     title: "Smart systems and IoT",
     short: "Connected devices that solve local problems",
     text: "Low-cost connected systems built on NodeMCU and Firebase: home control, real-time waste monitoring and fingerprint-based attendance. The same thinking led to Imole De, a patented smart solar energy management system.",
-    photo: "pfR18JNEMv8",
-    alt: "Close view of a dark blue circuit board",
+    tags: ["ESP32", "NodeMCU", "Firebase", "GSM alerts", "Biometrics"],
   },
   {
     key: "ai",
     title: "Applied artificial intelligence",
     short: "Crop disease detection and health risk models",
     text: "Deep learning models for tomato and maize leaf disease detection, including lightweight attention-based networks that run on mobile phones in the field. Recent work extends to machine learning for malaria risk assessment.",
-    photo: "gt8AFN5ehjg",
-    alt: "Close view of green plant leaves",
+    tags: ["CNNs", "Transfer learning", "Knowledge distillation", "Mobile deployment"],
   },
   {
     key: "integrity",
     title: "Information integrity",
     short: "Detecting fake news with ensemble learning",
     text: "Ensemble learning methods that combine several classifiers to detect fake news more reliably, as part of wider work on limiting the spread of digital misinformation.",
-    photo: "zAi2Is48-MA",
-    alt: "Stacks of printed newspapers",
+    tags: ["Ensemble learning", "BERT", "Naive Bayes", "LIAR dataset"],
   },
   {
     key: "adoption",
     title: "Technology adoption",
     short: "Digital tools and small business performance",
     text: "A study of how digital technology adoption affects the performance of small and medium enterprises in the food, drink and beverage industries in Ondo State, Nigeria.",
-    photo: "iLv6fkrr6Jk",
-    alt: "A shop owner standing in a small shop",
+    tags: ["SMEs", "Digital adoption", "Survey research", "Ondo State"],
   },
 ];
 
 const papersIn = (k: AreaKey) => PUBLICATIONS.filter((p) => p.area === k);
 const label = (n: number) => `${n} ${n === 1 ? "paper" : "papers"}`;
 
-function Photo({ id, alt, w, className }: { id: string; alt: string; w?: number; className?: string }) {
-  const [failed, setFailed] = useState(false);
+/** Typographic panel for an area: large index number, paper count and topic tags. */
+function AreaPanel({ index, item, className }: { index: number; item: Item; className?: string }) {
+  const n = papersIn(item.key).length;
   return (
-    <div className={cn("relative overflow-hidden bg-neutral-900", className)}>
-      {!failed && (
-        <img
-          src={unsplash(id, w)}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          onError={() => setFailed(true)}
-          className="photo absolute inset-0 h-full w-full object-cover"
-        />
-      )}
-      <div className="absolute inset-0 bg-black/20" />
+    <div className={cn("relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-white/[0.07] bg-neutral-950 p-7 md:p-9", className)}>
+      <span className="absolute top-0 left-0 h-1 w-20 bg-brand" aria-hidden />
+      <div className="flex items-start justify-between gap-6">
+        <span className="text-[5.5rem] leading-none font-semibold tracking-tighter text-white/[0.08] md:text-[8rem]">0{index + 1}</span>
+        <span className="mt-3 text-right">
+          <span className="block text-4xl font-semibold tracking-tight text-white md:text-5xl">{n}</span>
+          <span className="text-sm text-neutral-500">{n === 1 ? "paper" : "papers"}</span>
+        </span>
+      </div>
+      <ul className="mt-10 flex flex-wrap gap-2">
+        {item.tags.map((t) => (
+          <li key={t} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-neutral-300">
+            {t}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -86,7 +83,7 @@ export function ResearchIndex() {
   const it = RESEARCH_ITEMS[active];
 
   return (
-    <div className="grid gap-10 md:grid-cols-[1.05fr_1fr] md:gap-16">
+    <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
       <ol className="border-t border-white/10">
         {RESEARCH_ITEMS.map((r, i) => (
           <li key={r.key}>
@@ -116,27 +113,20 @@ export function ResearchIndex() {
         ))}
       </ol>
 
-      <div className="relative hidden md:block">
+      <div className="relative hidden lg:block">
         <div className="sticky top-28">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/[0.07] bg-neutral-950">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={it.key}
-                className="absolute inset-0"
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.8, ease }}
-              >
-                <Photo id={it.photo} alt={it.alt} w={1000} className="h-full w-full" />
-              </motion.div>
-            </AnimatePresence>
-            <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-8">
-              <span className="block h-px w-10 bg-brand" />
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-300">{it.text}</p>
-            </div>
-          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={it.key}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease }}
+            >
+              <AreaPanel index={active} item={it} className="min-h-[26rem]" />
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-neutral-400">{it.text}</p>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>
@@ -151,14 +141,14 @@ export function ResearchRows() {
         const papers = papersIn(r.key);
         const flip = i % 2 === 1;
         return (
-          <article key={r.key} id={r.key} className="grid scroll-mt-32 items-center gap-10 md:grid-cols-12 md:gap-14">
-            <Reveal className={cn("md:col-span-7", flip && "md:order-2")}>
+          <article key={r.key} id={r.key} className="grid scroll-mt-32 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+            <Reveal className={cn("lg:col-span-5", flip && "lg:order-2")}>
               <div>
-                <Photo id={r.photo} alt={r.alt} className="aspect-[4/3] rounded-[2rem] border border-white/[0.07] md:aspect-[5/4]" />
+                <AreaPanel index={i} item={r} className="min-h-72 md:min-h-[24rem]" />
               </div>
             </Reveal>
 
-            <Reveal delay={0.1} className={cn("md:col-span-5", flip && "md:order-1")}>
+            <Reveal delay={0.1} className={cn("lg:col-span-7", flip && "lg:order-1")}>
               <p className="flex items-center gap-3 text-xs font-medium tracking-[0.2em] text-neutral-500 uppercase">
                 <span className="text-brand">0{i + 1}</span>
                 <span className="h-px w-8 bg-white/15" />
@@ -186,7 +176,7 @@ export function ResearchRows() {
 
               <Link
                 to={`/publications?area=${r.key}`}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-brand"
+                className="mt-4 inline-flex items-center gap-1.5 py-2 text-sm text-neutral-400 transition-colors hover:text-brand"
               >
                 Open in publications
                 <ArrowUpRight className="size-4" />
