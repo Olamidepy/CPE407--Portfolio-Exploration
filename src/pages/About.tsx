@@ -1,4 +1,3 @@
-import { Award, BadgeCheck, GraduationCap } from "lucide-react";
 
 import { Reveal } from "@/components/motion";
 import { Eyebrow, PageHeader } from "@/components/SectionHeading";
@@ -94,8 +93,7 @@ export default function AboutPage() {
             {MEMBERSHIPS.map((m, i) => (
               <Reveal key={m.body} delay={i * 0.06}>
                 <div className={i === 0 ? "h-full rounded-3xl bg-brand p-7 text-white" : "h-full rounded-3xl border border-white/10 p-7"}>
-                  {i === 0 ? <BadgeCheck className="size-6" strokeWidth={1.5} /> : <Award className="size-6 text-brand" strokeWidth={1.5} />}
-                  <p className={i === 0 ? "mt-10 text-sm text-white/75" : "mt-10 text-sm text-neutral-500"}>Since {m.year}</p>
+                  <p className={i === 0 ? "text-sm text-white/75" : "text-sm text-neutral-500"}>Since {m.year}</p>
                   <h3 className="mt-2 text-lg leading-snug">{m.status}</h3>
                   <p className={i === 0 ? "mt-2 text-sm text-white/80" : "mt-2 text-sm text-neutral-400"}>{m.body}</p>
                 </div>
@@ -123,7 +121,7 @@ export default function AboutPage() {
               ))}
             </ul>
             <p className="mt-10 flex items-center gap-2 text-sm text-neutral-500">
-              <GraduationCap className="size-4 text-brand" /> Secondary education: Federal Government College, Ikirun
+              Secondary education: Federal Government College, Ikirun
             </p>
           </Reveal>
         </div>

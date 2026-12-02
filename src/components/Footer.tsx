@@ -10,7 +10,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <img src="./logo-wordmark.png" alt="Adesoba" width={720} height={120} loading="lazy" className="h-5 w-auto" />
+            <img src="./logo-wordmark.png" alt="Adesoba" width={720} height={120} loading="lazy" className="h-[18px] w-auto" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-neutral-500">
               Department of Computer Engineering, Federal University of Technology, Akure, Ondo State, Nigeria.
             </p>

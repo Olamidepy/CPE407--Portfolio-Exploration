@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Brain, Building2, Cpu, RadioTower, ScanEye } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Reveal, ease } from "@/components/motion";
 import { PUBLICATIONS, type AreaKey } from "@/data/site";
@@ -10,12 +10,11 @@ import { cn } from "@/lib/utils";
 /** Free Unsplash photos, served through Unsplash's own download link at a set width. */
 const unsplash = (id: string, w = 1400) => `https://unsplash.com/photos/${id}/download?w=${w}`;
 
-type Item = { key: AreaKey; icon: typeof Cpu; title: string; short: string; text: string; photo: string; alt: string };
+type Item = { key: AreaKey; title: string; short: string; text: string; photo: string; alt: string };
 
 export const RESEARCH_ITEMS: Item[] = [
   {
     key: "microwave",
-    icon: RadioTower,
     title: "Microwave engineering and antennas",
     short: "UWB antennas for microwave imaging",
     text: "Ultra-wideband antenna design, with studies of input impedance and radiation pattern. The main application is microwave imaging for early breast cancer detection, using directional antennas modelled in CST Microwave Studio.",
@@ -24,7 +23,6 @@ export const RESEARCH_ITEMS: Item[] = [
   },
   {
     key: "smart",
-    icon: Cpu,
     title: "Smart systems and IoT",
     short: "Connected devices that solve local problems",
     text: "Low-cost connected systems built on NodeMCU and Firebase: home control, real-time waste monitoring and fingerprint-based attendance. The same thinking led to Imole De, a patented smart solar energy management system.",
@@ -33,7 +31,6 @@ export const RESEARCH_ITEMS: Item[] = [
   },
   {
     key: "ai",
-    icon: Brain,
     title: "Applied artificial intelligence",
     short: "Crop disease detection and health risk models",
     text: "Deep learning models for tomato and maize leaf disease detection, including lightweight attention-based networks that run on mobile phones in the field. Recent work extends to machine learning for malaria risk assessment.",
@@ -42,7 +39,6 @@ export const RESEARCH_ITEMS: Item[] = [
   },
   {
     key: "integrity",
-    icon: ScanEye,
     title: "Information integrity",
     short: "Detecting fake news with ensemble learning",
     text: "Ensemble learning methods that combine several classifiers to detect fake news more reliably, as part of wider work on limiting the spread of digital misinformation.",
@@ -51,7 +47,6 @@ export const RESEARCH_ITEMS: Item[] = [
   },
   {
     key: "adoption",
-    icon: Building2,
     title: "Technology adoption",
     short: "Digital tools and small business performance",
     text: "A study of how digital technology adoption affects the performance of small and medium enterprises in the food, drink and beverage industries in Ondo State, Nigeria.",
@@ -138,7 +133,7 @@ export function ResearchIndex() {
             </AnimatePresence>
             <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-8">
-              <it.icon className="size-6 text-brand" strokeWidth={1.4} />
+              <span className="block h-px w-10 bg-brand" />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-300">{it.text}</p>
             </div>
           </div>
@@ -158,16 +153,8 @@ export function ResearchRows() {
         return (
           <article key={r.key} id={r.key} className="grid scroll-mt-32 items-center gap-10 md:grid-cols-12 md:gap-14">
             <Reveal className={cn("md:col-span-7", flip && "md:order-2")}>
-              <div className="relative">
+              <div>
                 <Photo id={r.photo} alt={r.alt} className="aspect-[4/3] rounded-[2rem] border border-white/[0.07] md:aspect-[5/4]" />
-                <span
-                  className={cn(
-                    "absolute -bottom-5 grid size-16 place-items-center rounded-2xl bg-brand text-white md:size-20",
-                    flip ? "right-6 md:-right-5" : "left-6 md:-left-5"
-                  )}
-                >
-                  <r.icon className="size-7 md:size-8" strokeWidth={1.4} />
-                </span>
               </div>
             </Reveal>
 
