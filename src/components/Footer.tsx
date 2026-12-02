@@ -6,7 +6,6 @@ export function Footer() {
           <img src="./logo-wordmark.png" alt="Adesoba" width={720} height={120} loading="lazy" className="h-4 w-auto opacity-70" />
           <span>&copy; {new Date().getFullYear()} Engr. O.C Adesoba</span>
         </div>
-        <p className="text-neutral-400">Built by team lead - Olamide</p>
         <a href="#top" className="transition-colors hover:text-white">Back to top</a>
       </div>
     </footer>
