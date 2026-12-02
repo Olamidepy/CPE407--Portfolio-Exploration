@@ -52,8 +52,8 @@ The project is developed as coursework for **CPE 407 – Software Development**.
 | **Lecturer** | Engr. O.C Adesoba, Computer Engineering |
 | **ResearchGate** | [www.researchgate.net/profile/Olayiwola-Adesoba](https://www.researchgate.net/profile/Olayiwola-Adesoba) |
 | **Team lead** | Olamide ([@Olamidepy](https://github.com/Olamidepy)) |
-| **Current phase** | Phase 2: System Design |
-| **Status** | Phase 1 (Requirements) complete; Phase 2 (Design) in progress |
+| **Current phase** | Phase 3: Implementation |
+| **Status** | Site built with React, TypeScript, Vite and shadcn/ui |
 
 ---
 
@@ -103,12 +103,12 @@ The 12 publications supplied for the site. Details were read from each article p
 
 | # | Year | Title | Authors | Venue | Link |
 |---|---|---|---|---|---|
-| 1 | — | *to confirm* | — | ITEGAM – Journal of Engineering and Technology for Industrial Applications (ITEGAM-JETIA) | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/860/564) |
+| 1 | — | Directional UWB Antenna for Breast Cancer Detection | *to confirm* | ITEGAM – Journal of Engineering and Technology for Industrial Applications (ITEGAM-JETIA) | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/860/564) |
 | 2 | 2024 | Investigations on Input Impedance and Radiation Pattern of a UWB Antenna for Microwave Imaging | O. C. Adesoba et al. | Qeios (preprint) | [DOI: 10.32388/I6HHU2](https://doi.org/10.32388/I6HHU2) |
 | 3 | 2024 | Digital Technology Adoption and Performance of Small and Medium Enterprises in Food, Drink and Beverages Industries in Ondo State, Nigeria | A. A. Taiwo, **O. C. Adesoba**, A. A. Kayode | Akungba Journal of Management, 6(1) | [View](https://ajm.org.ng/ajm-journal-archives/volume-6-issue-1/digital-technology-adoption-and-performance-of-small-and-medium-enterprises-in-food-drink-and-beverages-industries-in-ondo-state-nigeria/) |
 | 4 | — | *to confirm* | — | ITEGAM-JETIA | [View](https://itegam-jetia.org/journal/index.php/jetia/en/article/view/1305/940) |
 | 5 | 2025 | IoT-Based Home Control System Using NodeMCU and Firebase | P. O. Ayeni, **O. C. Adesoba** | Journal of Edge Computing, 4(1), pp. 17–34 | [DOI: 10.55056/jec.814](https://doi.org/10.55056/jec.814) |
-| 6 | — | *to confirm* | — | IT Journal Research and Development (ITJRD), Universitas Islam Riau | [View](https://journal.uir.ac.id/index.php/ITJRD/article/view/22875/8519) |
+| 6 | 2025 | A Deep Learning Approach for Disease Detection in Maize Crops | O. C. Adesoba et al. | IT Journal Research and Development (ITJRD), Universitas Islam Riau | [View](https://journal.uir.ac.id/index.php/ITJRD/article/view/22875/8519) |
 | 7 | — | *to confirm* | — | JAISM (Bilijipub) | [PDF](https://jaism.bilijipub.com/article_242126_d32a856fa7597f7843aa56ff9914c04c.pdf) |
 | 8 | 2026 | An Ensemble-Based Framework for Detecting Fake News and Mitigating Digital Misinformation | W. Lawal, U. Lawal, I. A. Makinde, … , **O. C. Adesoba** (19 authors) | FUTA Journal of Engineering and Engineering Technology, 20 (Special), pp. 135–151 | [DOI: 10.51459/futajeet.2026.20.special.579](https://doi.org/10.51459/futajeet.2026.20.special.579) |
 | 9 | 2026 | Tomato Leaf Disease Classification Using a Mobile-Integrated Deep Learning Framework Based on Custom CNN and ResNet50 Models | **O. C. Adesoba**, W. O. Apena, F. M. Dahunsi, A. M. Ajayi | International Journal of Synergy in Engineering and Technology, 7(2), pp. 59–74 | [View](https://tatiuc.edu.my/ijset/index.php/ijset/article/view/326/209) |
@@ -339,15 +339,40 @@ git clone https://github.com/Olamidepy/CPE407--Portfolio-Exploration.git
 cd CPE407--Portfolio-Exploration
 ```
 
-### Run locally *(available after the implementation phase)*
+### Run locally
+
+The site is built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui.
 
 ```bash
 npm install        # install dependencies
-npm run dev        # start dev server at http://localhost:3000
-npm run lint       # check code style
-npm test           # run unit tests
-npm run build      # production build
+npm run dev        # start the dev server at http://localhost:5173
+npm run build      # type check and build to dist/
+npm run preview    # serve the production build
 ```
+
+### Site files
+
+```
+index.html                  page shell, fonts, metadata
+src/App.tsx                 page layout
+src/sections/               Hero, About, Research, Innovation, Publications, Events, Contact
+src/components/ui/          shadcn/ui components (button, card, badge, input, separator, dialog)
+src/components/motion.tsx   scroll reveals, split headings, reduced-motion support
+src/data/site.ts            publications, gallery, profile links
+src/lib/cloudinary.ts       Cloudinary URL helpers
+public/                     logo, favicon, patent certificate
+```
+
+Photos and the event video are served from Cloudinary with `f_auto,q_auto` (HEIC arrives as JPG, WebP or AVIF) and `c_fill,g_auto` for cropping. The hero portrait also uses `e_improve,e_sharpen`.
+
+### Editing content
+
+- **Add a publication:** copy an entry in `PUBLICATIONS` in `src/data/site.ts`. Filters and counts update on their own.
+- **Add a photo:** upload it to Cloudinary and add an entry to `GALLERY` in the same file, with `set` set to `imole`, `abuja` or `lagos`.
+
+### Deploy to GitHub Pages
+
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` on every push to `main`. In the repository settings, open Pages and set the source to GitHub Actions. The build uses relative paths, so it works under `/CPE407--Portfolio-Exploration/` without changes.
 
 ---
 
@@ -390,15 +415,17 @@ npm run build      # production build
 
 - [x] **Phase 0: Setup**: create repository and project README
 - [x] **Phase 1: Requirements**: interview lecturer, confirm content, finalise requirements doc
-- [ ] **Phase 2: Design**: sitemap, wireframes, Figma mock-ups, style guide, agree tech stack
+- [x] **Phase 2: Design**: black and grey palette, Poppins type, shadcn/ui, stack agreed (React, TypeScript, Vite)
 - [ ] **Phase 3: Implementation**
-  - [ ] Project scaffold and CI
-  - [ ] Layout: navbar, footer, theme
-  - [ ] Home & About
-  - [ ] Research interests
-  - [ ] Publications page with filters and citation export
-  - [ ] Events & Projects
-  - [ ] Contact form
+  - [x] Layout: navbar, footer, theme, motion toggle
+  - [x] Home & About
+  - [x] Research interests
+  - [x] Innovation & Patent (Imole De)
+  - [x] Publications with filters and search
+  - [x] Events and gallery
+  - [x] Contact via academic and social profiles
+  - [ ] Citation export
+  - [x] CI build and GitHub Pages deploy
 - [ ] **Phase 4: Testing**: unit, E2E, accessibility, performance, UAT
 - [ ] **Phase 5: Deployment**: hosting, domain, SEO
 - [ ] **Phase 6: Maintenance**: content update process, changelog
@@ -413,7 +440,7 @@ Information still needed from the lecturer:
 - [ ] Full biography (short and long versions)
 - [ ] Education history (degrees, institutions, years)
 - [ ] Current position, department and office location
-- [ ] Confirmed details for publications 1, 4, 6, 7 and 11
+- [ ] Confirmed details for publications 4, 7 and 11
 - [x] ResearchGate profile
 - [ ] Google Scholar, ORCID and LinkedIn links
 - [ ] Date, role and photos for the Africa AI Upskilling Train-the-Trainer programme

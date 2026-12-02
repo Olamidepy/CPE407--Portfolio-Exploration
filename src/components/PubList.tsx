@@ -1,0 +1,53 @@
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+
+import { ease } from "@/components/motion";
+import { Badge } from "@/components/ui/badge";
+import { AREAS, type Publication } from "@/data/site";
+
+export function PubList({ rows }: { rows: Publication[] }) {
+  return (
+    <ol className="border-t border-white/10" aria-live="polite">
+      <AnimatePresence initial={false} mode="popLayout">
+        {rows.map((p) => (
+          <motion.li
+            key={p.url}
+            layout
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease }}
+            className="border-b border-white/10"
+          >
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener"
+              className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-3 py-7 md:grid-cols-[88px_1fr_auto] md:py-8"
+            >
+              <span className="col-span-2 flex items-center gap-2 text-sm text-neutral-500 md:col-span-1 md:items-start md:pt-1">
+                <span className="size-1.5 rounded-full bg-brand md:mt-1.5" aria-hidden />
+                {p.year}
+              </span>
+              <span>
+                <span className="block text-base leading-snug font-normal text-neutral-100 transition-colors group-hover:text-white md:text-lg">
+                  {p.title}
+                </span>
+                <span className="mt-2 block text-sm leading-relaxed text-neutral-500">
+                  {p.authors}. <span className="italic">{p.venue}</span>
+                </span>
+                <span className="mt-4 flex flex-wrap gap-2">
+                  <Badge variant="secondary" className="rounded-full font-normal text-neutral-300">{AREAS[p.area]}</Badge>
+                  {p.doi && <Badge variant="outline" className="rounded-full border-white/10 font-normal text-neutral-500">DOI {p.doi}</Badge>}
+                </span>
+              </span>
+              <span className="row-start-2 grid size-11 place-items-center self-start rounded-full border border-white/10 text-neutral-400 transition-all duration-500 group-hover:rotate-45 group-hover:border-brand group-hover:bg-brand group-hover:text-white md:row-start-auto">
+                <ArrowUpRight className="size-4" />
+              </span>
+            </a>
+          </motion.li>
+        ))}
+      </AnimatePresence>
+    </ol>
+  );
+}
