@@ -9,7 +9,8 @@ import { Hero } from "@/sections/Hero";
 import { ResearchIndex } from "@/sections/Research";
 import { Innovation } from "@/sections/Innovation";
 import { Gallery, LagosFeature } from "@/sections/Events";
-import { HERO_IMAGE, METRICS, PUBLICATIONS } from "@/data/site";
+import { useContent } from "@/content/store";
+import { Rich } from "@/content/Rich";
 import { cld } from "@/lib/cloudinary";
 
 function MoreLink({ to, children }: { to: string; children: React.ReactNode }) {
@@ -24,6 +25,8 @@ function MoreLink({ to, children }: { to: string; children: React.ReactNode }) {
 }
 
 export default function HomePage() {
+  const { text: t, metrics: METRICS, publications } = useContent();
+  const PUBLICATIONS = [...publications].sort((a, b) => b.year - a.year);
   return (
     <>
       <Hero />
@@ -33,27 +36,26 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/[0.07] bg-neutral-900">
-              <img src={cld(HERO_IMAGE, "c_fill,g_face,w_800,h_1000")} alt="Engr. O. C. Adesoba" loading="lazy" className="h-full w-full object-cover" />
+              <img src={cld(t.portrait, "c_fill,g_face,w_800,h_1000")} alt="Engr. O. C. Adesoba" loading="lazy" className="h-full w-full object-cover" />
               <span className="absolute top-0 left-0 h-1 w-24 bg-brand" aria-hidden />
             </div>
           </Reveal>
           <div className="flex flex-col justify-center">
             <SectionHeading
               eyebrow="About"
-              title="Engineer, lecturer"
-              muted="and researcher"
+              title={t["home.about.title"]}
+              muted={t["home.about.muted"]}
               className="mb-8 md:mb-10"
             />
             <Reveal delay={0.1}>
               <p className="text-base leading-[1.85] text-neutral-400 md:text-[17px]">
-                Engr. Olayiwola Charles Adesoba lectures in the Department of Computer Engineering at the Federal University of
-                Technology, Akure. He holds an M.Sc. in Wireless Mobile Communication Systems Engineering from the University of
-                Greenwich, earned with Distinction, and is a COREN registered electrical engineer.
+                <Rich text={t["home.about.p1"]} />
               </p>
-              <p className="mt-5 text-base leading-[1.85] text-neutral-400 md:text-[17px]">
-                His work runs from ultra-wideband antennas for microwave imaging to IoT systems and deep learning for crop
-                disease detection. He is a co-inventor of Imole De, a patented smart solar energy management system.
-              </p>
+              {t["home.about.p2"] && (
+                <p className="mt-5 text-base leading-[1.85] text-neutral-400 md:text-[17px]">
+                  <Rich text={t["home.about.p2"]} />
+                </p>
+              )}
             </Reveal>
             <Reveal delay={0.15} className="mt-8">
               <MoreLink to="/about">Full biography and qualifications</MoreLink>
@@ -79,7 +81,7 @@ export default function HomePage() {
       <section className="border-t border-white/[0.06] px-4 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Research" title="Five areas," muted="one practical aim" className="mb-0 md:mb-0" />
+            <SectionHeading eyebrow="Research" title={t["home.research.title"]} muted={t["home.research.muted"]} className="mb-0 md:mb-0" />
             <Reveal>
               <MoreLink to="/research">All research</MoreLink>
             </Reveal>
@@ -139,8 +141,8 @@ export default function HomePage() {
       <section className="px-4 pb-24 md:pb-32">
         <Reveal className="mx-auto flex max-w-6xl flex-col gap-8 rounded-[2rem] bg-brand p-8 text-white md:flex-row md:items-center md:justify-between md:p-14">
           <div>
-            <p className="text-sm text-white/70">Collaboration, supervision or speaking</p>
-            <h2 className="mt-3 text-3xl leading-tight md:text-5xl">Let us work together.</h2>
+            <p className="text-sm text-white/70">{t["home.band.kicker"]}</p>
+            <h2 className="mt-3 text-3xl leading-tight md:text-5xl">{t["home.band.title"]}</h2>
           </div>
           <Button asChild size="lg" className="rounded-full bg-black px-7 text-white hover:bg-neutral-900">
             <Link to="/contact">

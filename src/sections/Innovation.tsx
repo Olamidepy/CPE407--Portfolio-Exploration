@@ -6,14 +6,7 @@ import { Eyebrow } from "@/components/SectionHeading";
 import { Lightbox, type LightboxItem } from "@/components/Lightbox";
 import { Button } from "@/components/ui/button";
 import { cld } from "@/lib/cloudinary";
-
-const FACTS = [
-  { k: "Title", v: "Smart Solar Energy Management System" },
-  { k: "Type", v: "Business method patent, Federal Republic of Nigeria" },
-  { k: "Reference", v: "NG/PT/NC/O/2025/17496" },
-  { k: "Granted", v: "27 May 2025" },
-  { k: "Inventors", v: "Folasade Dahunsi, Olaide Agbolade, Olayiwola Adesoba, Charles Udekwe" },
-];
+import { useContent } from "@/content/store";
 
 const IMAGES: LightboxItem[] = [
   { src: cld("v1796223839/IMG_4775.jpg", "c_limit,w_2000"), caption: "Imole De" },
@@ -23,6 +16,7 @@ const IMAGES: LightboxItem[] = [
 ];
 
 export function Innovation() {
+  const { text: t, innovationFacts: FACTS } = useContent();
   const [lb, setLb] = useState<number | null>(null);
 
   return (
@@ -51,19 +45,18 @@ export function Innovation() {
           <Reveal>
             <Eyebrow>Innovation and patent</Eyebrow>
           </Reveal>
-          <SplitText text="Imole De" className="text-5xl md:text-6xl" />
+          <SplitText text={t["innovation.name"]} className="text-5xl md:text-6xl" />
           <Reveal delay={0.1}>
-            <p className="mt-4 text-sm text-neutral-500">Yoruba for "the light has come"</p>
+            <p className="mt-4 text-sm text-neutral-500">{t["innovation.meaning"]}</p>
             <p className="mt-6 text-base leading-[1.85] text-neutral-400 md:text-[17px]">
-              A smart solar energy management system developed by a FUTA team during a one-year TETFund innovation program
-              in Abuja in 2024. The system was registered as a patent by the Federal Republic of Nigeria in 2025.
+              {t["innovation.body"]}
             </p>
           </Reveal>
 
           <Reveal delay={0.15}>
             <dl className="mt-8 border-t border-white/10">
-              {FACTS.map((f) => (
-                <div key={f.k} className="grid grid-cols-[100px_1fr] gap-4 border-b border-white/10 py-4 text-sm">
+              {FACTS.map((f, i) => (
+                <div key={f.k + i} className="grid grid-cols-[100px_1fr] gap-4 border-b border-white/10 py-4 text-sm">
                   <dt className="text-neutral-500">{f.k}</dt>
                   <dd className="text-neutral-200">{f.v}</dd>
                 </div>

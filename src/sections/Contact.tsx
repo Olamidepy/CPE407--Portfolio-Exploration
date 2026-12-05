@@ -3,9 +3,11 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { Reveal, SplitText } from "@/components/motion";
 import { Eyebrow } from "@/components/SectionHeading";
 import { BrandIcon } from "@/components/BrandIcon";
-import { EMAIL, PROFILES } from "@/data/site";
+import { useContent } from "@/content/store";
 
 export function Contact({ page }: { page?: boolean }) {
+  const { text: t, profiles: PROFILES } = useContent();
+  const EMAIL = t.email;
   return (
     <section id="contact" className={page ? "px-4 pt-36 pb-24 md:pt-44 md:pb-32" : "px-4 pt-26 pb-20 md:pt-36 md:pb-26"}>
       <div className="mx-auto max-w-6xl">
@@ -15,7 +17,7 @@ export function Contact({ page }: { page?: boolean }) {
         <SplitText as={page ? "h1" : "h2"} text="Get in" muted="touch" className="text-5xl md:text-7xl" />
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-neutral-400 md:text-lg">
-            For research collaboration, student supervision or speaking requests, reach out by email or through any of the profiles below.
+            {t["contact.intro"]}
           </p>
         </Reveal>
 
@@ -41,7 +43,7 @@ export function Contact({ page }: { page?: boolean }) {
 
         <ul className="mt-12 border-t border-white/10 md:mt-16">
           {PROFILES.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.04}>
+            <Reveal key={p.name + i} delay={i * 0.04}>
               <li>
                 <a
                   href={p.url}

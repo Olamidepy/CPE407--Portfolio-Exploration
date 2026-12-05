@@ -5,7 +5,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Reveal, ease, useMotion } from "@/components/motion";
-import { HERO_SLIDES } from "@/data/site";
+import { useContent } from "@/content/store";
 import { cldHero } from "@/lib/cloudinary";
 import { cn } from "@/lib/utils";
 
@@ -16,40 +16,18 @@ const DESKTOP = "c_fill,g_auto,w_1920,h_1080";
 const MOBILE = "c_fill,g_auto,w_900,h_1600";
 const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
 
-const ROLES = [
-  "Lecturer, Computer Engineering",
-  "Researcher in microwave engineering",
-  "Smart systems and AI",
-  "Co-inventor of Imole De",
-];
-
-const STATS = [
-  { value: "12", label: "Publications" },
-  { value: "1", label: "Granted patent" },
-  { value: "5", label: "Research areas" },
-];
-
-const PARTNERS = [
-  "Federal University of Technology, Akure",
-  "TETFund",
-  "Google",
-  "AIM Foundation",
-  "Fate Foundation",
-  "Innov8 Tech Hub, Abuja",
-];
-
-function useSlide() {
+function useSlide(count: number) {
   const { paused } = useMotion();
   const [i, setI] = useState(0);
   useEffect(() => {
     if (paused) return;
-    const t = window.setInterval(() => setI((n) => (n + 1) % HERO_SLIDES.length), SLIDE_MS);
+    const t = window.setInterval(() => setI((n) => (n + 1) % Math.max(count, 1)), SLIDE_MS);
     return () => window.clearInterval(t);
-  }, [paused]);
-  return i;
+  }, [paused, count]);
+  return count ? i % count : 0;
 }
 
-function Slideshow({ i }: { i: number }) {
+function Slideshow({ i, slides: HERO_SLIDES }: { i: number; slides: string[] }) {
   const { paused } = useMotion();
 
   // Load every slide once the first is up, so no crossfade ever lands on a blank frame.
@@ -61,9 +39,10 @@ function Slideshow({ i }: { i: number }) {
       });
     }, 600);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [HERO_SLIDES]);
 
   const id = HERO_SLIDES[i];
+  if (!id) return <div className="absolute inset-0 bg-black" aria-hidden />;
   return (
     <div className="absolute inset-0 overflow-hidden bg-black" aria-hidden>
       <AnimatePresence initial={false}>
@@ -120,7 +99,8 @@ function SlideDots({ count, active }: { count: number; active: number }) {
 }
 
 /** Types each role, pauses, deletes it, then moves to the next. */
-function TypedRole() {
+function TypedRole({ roles }: { roles: string[] }) {
+  const ROLES = roles.length ? roles : [""];
   const { paused } = useMotion();
   const [role, setRole] = useState(0);
   const [len, setLen] = useState(paused ? ROLES[0].length : 0);
@@ -128,10 +108,10 @@ function TypedRole() {
 
   useEffect(() => {
     if (paused) {
-      setLen(ROLES[role].length);
+      setLen(ROLES[role % ROLES.length].length);
       return;
     }
-    const full = ROLES[role];
+    const full = ROLES[role % ROLES.length];
     let delay = deleting ? 28 : 70;
     if (!deleting && len === full.length) delay = 2200;
     if (deleting && len === 0) delay = 350;
@@ -143,26 +123,27 @@ function TypedRole() {
       } else setLen((l) => l + (deleting ? -1 : 1));
     }, delay);
     return () => window.clearTimeout(t);
-  }, [len, deleting, role, paused]);
+  }, [len, deleting, role, paused, ROLES]);
 
   return (
     <p className="mt-6 flex min-h-8 items-center text-[17px] text-neutral-300 sm:text-lg md:min-h-10 md:text-2xl" aria-label={ROLES.join(". ")}>
-      <span aria-hidden>{ROLES[role].slice(0, len)}</span>
+      <span aria-hidden>{ROLES[role % ROLES.length].slice(0, len)}</span>
       <span aria-hidden className={cn("ml-1 inline-block h-6 w-[2px] bg-white md:h-8", !paused && "animate-pulse")} />
     </p>
   );
 }
 
 export function Hero() {
-  const i = useSlide();
+  const { heroSlides: HERO_SLIDES, heroRoles, heroStats: STATS, partners: PARTNERS, text: t } = useContent();
+  const i = useSlide(HERO_SLIDES.length);
   return (
     <section id="top" className="relative">
       <div className="relative flex min-h-[100svh] flex-col overflow-hidden">
-        <Slideshow i={i} />
+        <Slideshow i={i} slides={HERO_SLIDES} />
 
         <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pt-32 pb-12 md:px-4 md:pt-36">
           <Reveal y={12}>
-            <p className="mb-5 text-xs font-medium tracking-[0.25em] text-neutral-400 uppercase">Meet</p>
+            <p className="mb-5 text-xs font-medium tracking-[0.25em] text-neutral-400 uppercase">{t["hero.kicker"]}</p>
           </Reveal>
 
           <motion.h1
@@ -171,13 +152,13 @@ export function Hero() {
             transition={{ duration: 1.1, ease, delay: 0.15 }}
             className="max-w-4xl text-[2.9rem] leading-[0.98] font-semibold text-white sm:text-7xl lg:text-[6.2rem]"
           >
-            Engr. O. C.
+            {t["hero.name1"]}
             <br />
-            Adesoba
+            {t["hero.name2"]}
           </motion.h1>
 
           <Reveal delay={0.35}>
-            <TypedRole />
+            <TypedRole roles={heroRoles} />
           </Reveal>
 
           <Reveal delay={0.5} className="mt-10 flex flex-wrap gap-3">
@@ -199,8 +180,8 @@ export function Hero() {
           <Reveal delay={0.7} className="border-t border-white/15 pt-8">
             <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
               <div className="flex gap-8 sm:gap-14">
-                {STATS.map((s) => (
-                  <div key={s.label}>
+                {STATS.map((s, n) => (
+                  <div key={s.label + n}>
                     <p className="text-3xl font-semibold tracking-tight text-white md:text-4xl">{s.value}</p>
                     <p className="mt-1 text-sm text-neutral-400">{s.label}</p>
                   </div>
@@ -212,8 +193,8 @@ export function Hero() {
                 className="group flex items-center gap-4 self-start rounded-full border border-white/10 bg-black/40 py-2 pr-2 pl-5 backdrop-blur-xl transition-colors hover:border-brand/60 md:self-center"
               >
                 <span className="text-sm leading-tight">
-                  <span className="text-neutral-500">Co-inventor of </span>
-                  <span className="font-medium text-white">Imole De</span>
+                  <span className="text-neutral-500">{t["hero.pillLead"]} </span>
+                  <span className="font-medium text-white">{t["hero.pill"]}</span>
                 </span>
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-black transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight className="size-4" />

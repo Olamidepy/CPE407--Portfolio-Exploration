@@ -1,4 +1,6 @@
-const CLOUD = "https://res.cloudinary.com/qeb7mup6";
+import { CLOUDINARY_CLOUD } from "@/lib/env";
+
+const CLOUD = `https://res.cloudinary.com/${CLOUDINARY_CLOUD}`;
 
 /**
  * Build a Cloudinary image URL. f_auto serves HEIC uploads as JPG, WebP or AVIF.
