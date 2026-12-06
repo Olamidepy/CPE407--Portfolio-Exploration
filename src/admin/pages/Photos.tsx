@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Plus, Star, Trash2 } from "lucide-react";
 
-import { DropZone, Card, ImageField, Label, PageTitle, SaveBar, btn, inputCls, move, thumb } from "../ui";
+import { DropZone, Card, ImageField, Label, LinkInput, PageTitle, SaveBar, btn, inputCls, move, thumb } from "../ui";
 import { useEditor } from "../useEditor";
 import type { Album } from "@/content/types";
 
@@ -45,7 +45,7 @@ export default function Photos() {
 
   return (
     <>
-      <PageTitle title="Photos" intro="Upload new photos, write captions, sort them into albums and choose the home page slideshow. Press Save changes when you finish." />
+      <PageTitle title="Photos" intro="Upload photos from the computer or paste a link, write captions, sort them into albums and choose the home page slideshow. Press Save changes when you finish." />
 
       <Card title="Upload photos">
         <Label label="Add the photos to" className="mb-4 max-w-sm">
@@ -59,6 +59,12 @@ export default function Photos() {
           </select>
         </Label>
         <DropZone onUploaded={(id) => addUploaded(id)} />
+        <p className="mt-5 mb-2 text-xs font-medium text-neutral-400">Or add a photo by its link</p>
+        <LinkInput onAdd={addUploaded} />
+        <p className="mt-2 text-xs text-neutral-600">
+          In Cloudinary, open a photo in the Media Library and copy its link. Cloudinary links load fastest because the site resizes them; links from other
+          sites are shown as they are.
+        </p>
       </Card>
 
       <Card title={`Gallery (${gallery.length})`} intro="The first photos appear on the home page. Use the arrows to change the order.">

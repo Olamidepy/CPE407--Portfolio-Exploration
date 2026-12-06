@@ -1,9 +1,9 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ImagePlus, Loader2, Plus, Trash2, Upload, X } from "lucide-react";
 
-import { cld } from "@/lib/cloudinary";
+import { cld, fromLink } from "@/lib/cloudinary";
 import { cn } from "@/lib/utils";
-import { canUpload, uploadImage } from "./upload";
+import { MAX_INPUT_MB, canUpload, uploadImage } from "./upload";
 
 export const inputCls =
   "w-full rounded-xl border border-white/10 bg-neutral-950 px-3.5 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-600 outline-none transition-colors focus:border-brand";
@@ -115,7 +115,7 @@ export function DropZone({
   if (!canUpload)
     return (
       <p className="rounded-2xl border border-dashed border-white/15 p-4 text-sm text-neutral-500">
-        Photo uploads switch on once the Cloudinary upload preset is added to the site settings.
+        Uploading from the computer switches on once the Cloudinary upload preset is added to the site settings. Pasting a link works now.
       </p>
     );
 
@@ -143,7 +143,7 @@ export function DropZone({
       >
         <Upload className="size-5" />
         <span id={id}>{label}</span>
-        {!compact && <span className="text-xs text-neutral-600">JPG, PNG, WebP or HEIC, up to 10 MB each</span>}
+        {!compact && <span className="text-xs text-neutral-600">JPG, PNG, WebP or HEIC, up to {MAX_INPUT_MB} MB each. Large photos are shrunk before upload.</span>}
       </button>
       <input ref={input} type="file" accept="image/*,.heic,.heif" multiple={multiple} hidden onChange={(e) => void handle(e.target.files).then(() => (e.target.value = ""))} />
       {jobs.length > 0 && (
@@ -166,9 +166,39 @@ export function DropZone({
   );
 }
 
-/** A single image: preview, replace by upload, or paste an ID or URL. */
+/** Box for adding a photo by its link: a Cloudinary link or any direct image address. */
+export function LinkInput({ onAdd, label = "Add" }: { onAdd: (id: string) => void; label?: string }) {
+  const [v, setV] = useState("");
+  const [err, setErr] = useState("");
+  const add = () => {
+    const url = v.trim();
+    if (!url) return;
+    if (!/^https?:\/\/\S+$/i.test(url)) return setErr("Paste a full link that starts with https://");
+    onAdd(fromLink(url));
+    setV("");
+    setErr("");
+  };
+  return (
+    <div>
+      <div className="flex gap-2">
+        <input
+          className={inputCls}
+          value={v}
+          placeholder="https://res.cloudinary.com/..."
+          onChange={(e) => setV(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())}
+        />
+        <button type="button" className={btn.ghost} onClick={add}>
+          {label}
+        </button>
+      </div>
+      {err && <p className="mt-1 text-xs text-red-400">{err}</p>}
+    </div>
+  );
+}
+
+/** A single image: preview, replace by upload, or paste a link. */
 export function ImageField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  const [paste, setPaste] = useState(false);
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
       <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 sm:w-40">
@@ -186,14 +216,8 @@ export function ImageField({ value, onChange }: { value: string; onChange: (v: s
         )}
       </div>
       <div className="flex-1 space-y-2">
-        <DropZone compact multiple={false} onUploaded={(id) => onChange(id)} label={value ? "Replace photo" : "Upload a photo"} />
-        {paste ? (
-          <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value.trim())} placeholder="Cloudinary ID or image URL" />
-        ) : (
-          <button type="button" className="text-xs text-neutral-500 hover:text-white" onClick={() => setPaste(true)}>
-            Or paste an image address
-          </button>
-        )}
+        <DropZone compact multiple={false} onUploaded={(id) => onChange(id)} label={value ? "Replace from computer" : "Upload from computer"} />
+        <LinkInput onAdd={onChange} label={value ? "Replace" : "Use link"} />
       </div>
     </div>
   );

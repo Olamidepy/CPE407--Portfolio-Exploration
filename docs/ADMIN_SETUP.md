@@ -73,6 +73,19 @@ the content but only signed-in admins to change it. Never put the **service_role
 Open `/#/admin`, sign in with the username and password, and edit. Each page has a **Save changes** bar; nothing reaches the
 live site until you press it. Visitors see the changes the next time they load a page.
 
+## Adding photos
+
+Photos can be added two ways, on the Photos page or in any photo box:
+
+- **From the computer:** drag photos in or click to choose. Files up to 25 MB are accepted.
+  Before upload the browser shrinks each photo to at most 2400 pixels on its longest side and
+  re-saves it as a JPEG, so a 12 MB phone photo usually uploads as about 1 MB. Cloudinary then
+  serves each visitor a resized, compressed copy (`f_auto,q_auto`), which keeps pages fast.
+- **By link:** paste the link of a photo, for example one copied from the Cloudinary Media
+  Library. Links to this Cloudinary account are resized like uploads. Links to other sites are
+  shown as they are, so use them only for photos that are already small. This works even
+  before the upload preset is set up.
+
 ## Good to know
 
 - **Free plan pausing.** Supabase pauses free projects after a week with no activity. The site
