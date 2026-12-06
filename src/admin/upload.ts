@@ -50,6 +50,7 @@ export async function uploadImage(file: File, onProgress?: (p: number) => void):
     const form = new FormData();
     form.append("file", data, file.name.replace(/\.\w+$/, "") + (data === file ? "" : ".jpg"));
     form.append("upload_preset", CLOUDINARY_PRESET);
+    form.append("folder", "adesoba");
 
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`);

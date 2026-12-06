@@ -42,8 +42,8 @@ and to the admins table; anyone can also sign in by typing their full email.
 ## 3. Cloudinary upload preset
 
 1. Sign in to Cloudinary, open **Settings > Upload > Upload presets**, then **Add upload preset**.
-2. Set **Signing mode** to **Unsigned**. Set the folder to `adesoba` so uploads stay together.
-3. Save, and note the preset name.
+2. Set **Signing mode** to **Unsigned** and save. The preset in use is named `Adesoba`.
+   The admin panel puts every upload in the `adesoba` folder itself.
 
 An unsigned preset lets the admin panel upload photos without storing a secret in the site.
 Anyone who finds the preset name could upload to the account, but nothing they upload appears
@@ -60,7 +60,7 @@ In Vercel, open the project, then **Settings > Environment Variables**, and add:
 | `VITE_SUPABASE_URL` | Supabase **Project Settings > API > Project URL** |
 | `VITE_SUPABASE_ANON_KEY` | Supabase **anon public** key (or the **publishable** key) |
 | `VITE_CLOUDINARY_CLOUD_NAME` | `qeb7mup6`, unless the photos move to another account |
-| `VITE_CLOUDINARY_UPLOAD_PRESET` | the preset name from step 3 |
+| `VITE_CLOUDINARY_UPLOAD_PRESET` | `Adesoba` (the default, so this one can be left out) |
 
 Then open **Deployments**, pick the latest one and choose **Redeploy**. The variables are read
 when the site is built, so a redeploy is needed after any change.
