@@ -358,8 +358,11 @@ src/App.tsx                 page layout
 src/sections/               Hero, About, Research, Innovation, Publications, Events, Contact
 src/components/ui/          shadcn/ui components (button, card, badge, input, separator, dialog)
 src/components/motion.tsx   scroll reveals, split headings, reduced-motion support
-src/data/site.ts            publications, gallery, profile links
+src/data/site.ts            built-in publications, gallery, profile links
+src/content/                content types, defaults, live content loader, custom sections
+src/admin/                  admin panel at /#/admin (loaded only when opened)
 src/lib/cloudinary.ts       Cloudinary URL helpers
+supabase/                   database schema and optional seed
 public/                     logo, favicon, patent certificate
 ```
 
@@ -367,8 +370,9 @@ Photos and the event video are served from Cloudinary with `f_auto,q_auto` (HEIC
 
 ### Editing content
 
-- **Add a publication:** copy an entry in `PUBLICATIONS` in `src/data/site.ts`. Filters and counts update on their own.
-- **Add a photo:** upload it to Cloudinary and add an entry to `GALLERY` in the same file, with `set` set to `imole`, `abuja` or `lagos`.
+Content is edited in the admin panel at `/#/admin`. It covers photos (upload, captions, albums, the hero slideshow and deleting), page text, publications, research areas, events, education and appointments, the patent details, profiles, metrics, and new sections built from four layouts (text, cards, gallery, timeline).
+
+Saved content lives in Supabase. Anything never saved falls back to the built-in content in `src/data/site.ts` and `src/content/`, so the site works even when the database is unreachable. Setup steps are in [docs/ADMIN_SETUP.md](docs/ADMIN_SETUP.md).
 
 ### Deploy to GitHub Pages
 

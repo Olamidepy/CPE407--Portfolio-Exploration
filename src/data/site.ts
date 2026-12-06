@@ -1,8 +1,6 @@
 /*
-  All site content lives here.
-  To add a publication, copy an entry in PUBLICATIONS and edit it.
-  To add a photo, upload it to Cloudinary and add an entry to GALLERY.
-  The gallery lays photos out itself so the grid never has gaps.
+  Built-in site content. The live site shows what is saved in the admin panel (/#/admin)
+  and falls back to these values for anything that has not been saved there.
 */
 
 export type AreaKey = "microwave" | "smart" | "ai" | "integrity" | "adoption";

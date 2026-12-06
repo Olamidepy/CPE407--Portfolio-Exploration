@@ -8,9 +8,14 @@ import { PubList } from "@/components/PubList";
 import { BrandIcon } from "@/components/BrandIcon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { AREAS, METRICS, PUBLICATIONS, type AreaKey } from "@/data/site";
+import { AREAS, type AreaKey } from "@/data/site";
+import { useContent } from "@/content/store";
 
 export default function PublicationsPage() {
+  const { text: t, metrics: METRICS, publications, profiles } = useContent();
+  const PUBLICATIONS = useMemo(() => [...publications].sort((a, b) => b.year - a.year), [publications]);
+  const scholar = profiles.find((p) => p.icon === "scholar")?.url;
+  const rg = profiles.find((p) => p.icon === "researchgate")?.url;
   const [params, setParams] = useSearchParams();
   const fromUrl = params.get("area");
   const area: AreaKey | "all" = fromUrl && fromUrl in AREAS ? (fromUrl as AreaKey) : "all";
@@ -22,7 +27,7 @@ export default function PublicationsPage() {
     const c: Partial<Record<AreaKey, number>> = {};
     PUBLICATIONS.forEach((p) => (c[p.area] = (c[p.area] ?? 0) + 1));
     return c;
-  }, []);
+  }, [PUBLICATIONS]);
 
   const rows = PUBLICATIONS.filter((p) => {
     const hay = `${p.title} ${p.authors} ${p.venue} ${p.year}`.toLowerCase();
@@ -38,9 +43,9 @@ export default function PublicationsPage() {
     <>
       <PageHeader
         eyebrow="Publications"
-        title="Publications"
-        muted="and citations"
-        intro="Journal articles and preprints in microwave engineering, smart systems and applied artificial intelligence."
+        title={t["publications.title"]}
+        muted={t["publications.muted"]}
+        intro={t["publications.intro"]}
       />
 
       <section className="px-4 pt-16 md:pt-20">
@@ -95,12 +100,12 @@ export default function PublicationsPage() {
 
           <Reveal className="mt-10 flex flex-wrap gap-3">
             <Button asChild variant="outline" className="rounded-full border-white/15 bg-transparent px-5 hover:border-brand">
-              <a href="https://scholar.google.com/citations?user=-TW3JmAAAAAJ&hl=en" target="_blank" rel="noopener">
+              <a href={scholar} target="_blank" rel="noopener">
                 <BrandIcon icon="scholar" /> Google Scholar
               </a>
             </Button>
             <Button asChild variant="outline" className="rounded-full border-white/15 bg-transparent px-5 hover:border-brand">
-              <a href="https://www.researchgate.net/profile/Olayiwola-Adesoba" target="_blank" rel="noopener">
+              <a href={rg} target="_blank" rel="noopener">
                 <BrandIcon icon="researchgate" /> ResearchGate
               </a>
             </Button>

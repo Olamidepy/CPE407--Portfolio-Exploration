@@ -4,54 +4,22 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 
 import { Reveal, ease } from "@/components/motion";
-import { PUBLICATIONS, type AreaKey } from "@/data/site";
+import { useContent } from "@/content/store";
+import type { Publication, ResearchItem } from "@/content/types";
 import { cn } from "@/lib/utils";
 
-type Item = { key: AreaKey; title: string; short: string; text: string; tags: string[] };
+type Item = ResearchItem;
 
-export const RESEARCH_ITEMS: Item[] = [
-  {
-    key: "microwave",
-    title: "Microwave engineering and antennas",
-    short: "UWB antennas for microwave imaging",
-    text: "Ultra-wideband antenna design, with studies of input impedance and radiation pattern. The main application is microwave imaging for early breast cancer detection, using directional antennas modelled in CST Microwave Studio.",
-    tags: ["UWB antennas", "Microwave imaging", "CST Microwave Studio", "Radiation pattern"],
-  },
-  {
-    key: "smart",
-    title: "Smart systems and IoT",
-    short: "Connected devices that solve local problems",
-    text: "Low-cost connected systems built on NodeMCU and Firebase: home control, real-time waste monitoring and fingerprint-based attendance. The same thinking led to Imole De, a patented smart solar energy management system.",
-    tags: ["ESP32", "NodeMCU", "Firebase", "GSM alerts", "Biometrics"],
-  },
-  {
-    key: "ai",
-    title: "Applied artificial intelligence",
-    short: "Crop disease detection and health risk models",
-    text: "Deep learning models for tomato and maize leaf disease detection, including lightweight attention-based networks that run on mobile phones in the field. Recent work extends to machine learning for malaria risk assessment.",
-    tags: ["CNNs", "Transfer learning", "Knowledge distillation", "Mobile deployment"],
-  },
-  {
-    key: "integrity",
-    title: "Information integrity",
-    short: "Detecting fake news with ensemble learning",
-    text: "Ensemble learning methods that combine several classifiers to detect fake news more reliably, as part of wider work on limiting the spread of digital misinformation.",
-    tags: ["Ensemble learning", "BERT", "Naive Bayes", "LIAR dataset"],
-  },
-  {
-    key: "adoption",
-    title: "Technology adoption",
-    short: "Digital tools and small business performance",
-    text: "A study of how digital technology adoption affects the performance of small and medium enterprises in the food, drink and beverage industries in Ondo State, Nigeria.",
-    tags: ["SMEs", "Digital adoption", "Survey research", "Ondo State"],
-  },
-];
-
-const papersIn = (k: AreaKey) => PUBLICATIONS.filter((p) => p.area === k);
+const byYear = (a: Publication, b: Publication) => b.year - a.year;
+function usePapers() {
+  const { publications } = useContent();
+  return (k: string) => publications.filter((p) => p.area === k).sort(byYear);
+}
 const label = (n: number) => `${n} ${n === 1 ? "paper" : "papers"}`;
 
 /** Typographic panel for an area: large index number, paper count and topic tags. */
 function AreaPanel({ index, item, className }: { index: number; item: Item; className?: string }) {
+  const papersIn = usePapers();
   const n = papersIn(item.key).length;
   return (
     <div className={cn("relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-white/[0.07] bg-neutral-950 p-7 md:p-9", className)}>
@@ -64,8 +32,8 @@ function AreaPanel({ index, item, className }: { index: number; item: Item; clas
         </span>
       </div>
       <ul className="mt-10 flex flex-wrap gap-2">
-        {item.tags.map((t) => (
-          <li key={t} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-neutral-300">
+        {item.tags.map((t, i) => (
+          <li key={t + i} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-neutral-300">
             {t}
           </li>
         ))}
@@ -79,14 +47,17 @@ function AreaPanel({ index, item, className }: { index: number; item: Item; clas
  * with the photo for the active one held on the right.
  */
 export function ResearchIndex() {
+  const { research: RESEARCH_ITEMS } = useContent();
+  const papersIn = usePapers();
   const [active, setActive] = useState(0);
-  const it = RESEARCH_ITEMS[active];
+  const it = RESEARCH_ITEMS[Math.min(active, RESEARCH_ITEMS.length - 1)];
+  if (!it) return null;
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
       <ol className="border-t border-white/10">
         {RESEARCH_ITEMS.map((r, i) => (
-          <li key={r.key}>
+          <li key={r.key + i}>
             <Link
               to={`/research#${r.key}`}
               onMouseEnter={() => setActive(i)}
@@ -135,13 +106,15 @@ export function ResearchIndex() {
 
 /** Research page: one wide editorial row per area, image and text alternating sides. */
 export function ResearchRows() {
+  const { research: RESEARCH_ITEMS } = useContent();
+  const papersIn = usePapers();
   return (
     <div className="space-y-24 md:space-y-36">
       {RESEARCH_ITEMS.map((r, i) => {
         const papers = papersIn(r.key);
         const flip = i % 2 === 1;
         return (
-          <article key={r.key} id={r.key} className="grid scroll-mt-32 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <article key={r.key + i} id={r.key} className="grid scroll-mt-32 items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <Reveal className={cn("lg:col-span-5", flip && "lg:order-2")}>
               <div>
                 <AreaPanel index={i} item={r} className="min-h-72 md:min-h-[24rem]" />
@@ -159,7 +132,7 @@ export function ResearchRows() {
 
               <ul className="mt-8 space-y-px">
                 {papers.map((p) => (
-                  <li key={p.title}>
+                  <li key={p.title + p.year}>
                     <a
                       href={p.url}
                       target="_blank"

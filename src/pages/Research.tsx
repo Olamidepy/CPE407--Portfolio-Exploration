@@ -1,14 +1,16 @@
 import { PageHeader } from "@/components/SectionHeading";
 import { ResearchRows } from "@/sections/Research";
+import { useText } from "@/content/store";
 
 export default function ResearchPage() {
+  const t = useText();
   return (
     <>
       <PageHeader
         eyebrow="Research"
-        title="Research"
-        muted="areas"
-        intro="Work across communication engineering, embedded systems and applied machine learning, usually aimed at problems that matter locally: health, farming, energy and small business."
+        title={t("research.title")}
+        muted={t("research.muted")}
+        intro={t("research.intro")}
       />
       <section className="px-4 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">

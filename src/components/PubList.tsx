@@ -11,7 +11,7 @@ export function PubList({ rows }: { rows: Publication[] }) {
       <AnimatePresence initial={false} mode="popLayout">
         {rows.map((p) => (
           <motion.li
-            key={p.url}
+            key={p.title + p.year}
             layout
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -37,7 +37,7 @@ export function PubList({ rows }: { rows: Publication[] }) {
                   {p.authors}. <span className="italic">{p.venue}</span>
                 </span>
                 <span className="mt-4 flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="rounded-full font-normal text-neutral-300">{AREAS[p.area]}</Badge>
+                  <Badge variant="secondary" className="rounded-full font-normal text-neutral-300">{AREAS[p.area] ?? p.area}</Badge>
                   {p.doi && <Badge variant="outline" className="rounded-full border-white/10 font-normal text-neutral-500">DOI {p.doi}</Badge>}
                 </span>
               </span>

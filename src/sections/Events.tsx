@@ -6,7 +6,8 @@ import { Reveal, ease, useMotion } from "@/components/motion";
 import { Lightbox } from "@/components/Lightbox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EVENTS, GALLERY, SETS, VIDEO, type GallerySet } from "@/data/site";
+import { VIDEO } from "@/data/site";
+import { useContent } from "@/content/store";
 import { cld, cldVideo } from "@/lib/cloudinary";
 import { cn } from "@/lib/utils";
 
@@ -70,10 +71,11 @@ export function EventVideo() {
 }
 
 export function EventCards() {
+  const { events: EVENTS } = useContent();
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {EVENTS.map((e, i) => (
-        <Reveal key={e.title} delay={i * 0.08}>
+        <Reveal key={e.title + i} delay={i * 0.08}>
           <article className="group h-full overflow-hidden rounded-3xl border border-white/[0.07] bg-neutral-950 transition-colors duration-500 hover:border-brand/60">
             <div className="aspect-[4/3] overflow-hidden bg-neutral-900">
               <img src={cld(e.image, "c_fill,g_auto,w_720,h_540")} alt={e.title} loading="lazy" className="photo h-full w-full object-cover group-hover:scale-105" />
@@ -98,6 +100,9 @@ export function EventCards() {
 }
 
 export function LagosFeature() {
+  const { events, text: t } = useContent();
+  const ev = events[0];
+  if (!ev) return null;
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
       <Reveal>
@@ -106,15 +111,15 @@ export function LagosFeature() {
       <Reveal delay={0.1}>
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline" className="rounded-full border-white/10 px-3 py-1 font-normal text-neutral-400">
-            <MapPin /> Lagos, Nigeria
+            <MapPin /> {ev.place}
           </Badge>
           <Badge variant="outline" className="rounded-full border-brand/50 px-3 py-1 font-normal text-neutral-300">
-            <Users /> Train-the-Trainer
+            <Users /> {t["events.feature.badge"]}
           </Badge>
         </div>
-        <h3 className="mt-6 text-3xl leading-tight text-white md:text-4xl">Africa AI Upskilling Program</h3>
-        <p className="mt-6 text-base leading-[1.85] text-neutral-400">{EVENTS[0].text}</p>
-        <p className="mt-6 text-sm text-neutral-500">Partners: {EVENTS[0].partners}</p>
+        <h3 className="mt-6 text-3xl leading-tight text-white md:text-4xl">{t["events.feature.title"]}</h3>
+        <p className="mt-6 text-base leading-[1.85] text-neutral-400">{ev.text}</p>
+        <p className="mt-6 text-sm text-neutral-500">Partners: {ev.partners}</p>
       </Reveal>
     </div>
   );
@@ -166,8 +171,11 @@ function crop(sp: Span) {
 }
 
 export function Gallery({ limit }: { limit?: number }) {
-  const [set, setSet] = useState<"all" | GallerySet>("all");
+  const { gallery: GALLERY, albums } = useContent();
+  const [set, setSet] = useState("all");
   const [lb, setLb] = useState<number | null>(null);
+  const used = new Set(GALLERY.map((g) => g.set));
+  const filters = [{ key: "all", label: "All" }, ...albums.filter((a) => used.has(a.key))];
   const shots = GALLERY.filter((g) => set === "all" || g.set === set).slice(0, limit);
   const lbItems = shots.map((s) => ({ src: cld(s.id, "c_limit,w_2000"), caption: s.caption }));
   const desk = tile(shots.length, 4);
@@ -177,7 +185,7 @@ export function Gallery({ limit }: { limit?: number }) {
     <>
       {!limit && (
         <Reveal className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter gallery">
-          {(Object.keys(SETS) as ("all" | GallerySet)[]).map((k) => (
+          {filters.map(({ key: k, label }) => (
             <Button
               key={k}
               size="sm"
@@ -186,7 +194,7 @@ export function Gallery({ limit }: { limit?: number }) {
               onClick={() => setSet(k)}
               className={set === k ? "rounded-full bg-brand px-4 text-white hover:bg-brand/90" : "rounded-full border-white/10 bg-transparent px-4 text-neutral-400"}
             >
-              {SETS[k]}
+              {label}
             </Button>
           ))}
         </Reveal>
@@ -196,7 +204,7 @@ export function Gallery({ limit }: { limit?: number }) {
           {shots.map((s, i) => (
             <motion.button
               layout
-              key={s.id}
+              key={s.id + i}
               type="button"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
