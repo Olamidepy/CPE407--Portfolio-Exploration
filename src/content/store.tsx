@@ -30,7 +30,9 @@ function readCache(): Row[] {
 /** Public read through the Supabase REST endpoint, so visitors never download the Supabase library. */
 export async function fetchRows(): Promise<Row[]> {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/site_content?select=key,value`, {
-    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+    // The apikey header alone reads as the public (anon) role; it works with both the
+    // newer sb_publishable_ keys and the older anon JWT keys.
+    headers: { apikey: SUPABASE_ANON_KEY },
   });
   if (!res.ok) throw new Error(`Content request failed (${res.status})`);
   return (await res.json()) as Row[];
