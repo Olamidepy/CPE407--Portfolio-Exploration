@@ -11,20 +11,20 @@ page says it is not connected.
    Pick a region close to Nigeria (for example West EU, London or Frankfurt) and keep the
    database password somewhere safe.
 2. Open **SQL Editor**, then **New query**. Paste the whole of `supabase/schema.sql`.
-   It already lists the two admins, **Adesoba** and **Olamide**. To add another editor later,
-   add a line with `<username>@example.com`, then press **Run**.
+   It already lists the emails of the two admins. To add another editor later, add a line
+   with their email, then press **Run**.
 3. Optional: run `supabase/seed.sql` the same way to store the current content in the
    database. The Overview page in the admin panel has a button that does the same.
 
 ## 2. Admin accounts
 
-Admins sign in with a username and password. Supabase stores each username as an address
-on `example.com`, a domain reserved for examples that never receives mail.
+Admins sign in with a username and password. Each username belongs to the Supabase user
+with the matching email, set in `src/admin/username.ts`.
 
-| Username to type | Email to enter in Supabase |
+| Username to type | Supabase user email |
 | --- | --- |
-| Adesoba | `adesoba@example.com` |
-| Olamide | `olamide@example.com` |
+| Adesoba | `ocadesoba@gmail.com` |
+| Olamide | `inertia.stdio@gmail.com` |
 
 1. Open **Authentication > Users > Add user > Create new user**.
 2. Enter the email from the table, choose a password, and tick **Auto Confirm User**.
@@ -32,12 +32,10 @@ on `example.com`, a domain reserved for examples that never receives mail.
 3. Open **Authentication > Sign In / Providers** and turn off **Allow new users to sign up**.
    Only the accounts you create can then sign in.
 
-Passwords can be changed later from the **Account** page in the admin panel. A forgotten
-password cannot be reset by email, since these addresses receive no mail. Instead, delete the
-user in **Authentication > Users** and create it again with the same email and a new password.
-
-If Supabase ever refuses an `example.com` address, create the user with any real email
-instead, put that email in the admins table, and type the full email in the username box.
+Passwords can be changed from the **Account** page in the admin panel. A forgotten password
+can be reset from Supabase: open the user in **Authentication > Users** and send a password
+recovery email. To add an editor with a new username, add them to `src/admin/username.ts`
+and to the admins table; anyone can also sign in by typing their full email.
 
 ## 3. Cloudinary upload preset
 
