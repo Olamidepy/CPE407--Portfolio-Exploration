@@ -235,6 +235,14 @@ export default function AdminApp() {
 
   useEffect(() => {
     if (!supabase) return;
+    const recovery = sessionStorage.getItem("adesoba-recovery");
+    if (recovery) {
+      sessionStorage.removeItem("adesoba-recovery");
+      const q = new URLSearchParams(recovery);
+      const access_token = q.get("access_token");
+      const refresh_token = q.get("refresh_token");
+      if (access_token && refresh_token) void supabase.auth.setSession({ access_token, refresh_token });
+    }
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => data.subscription.unsubscribe();

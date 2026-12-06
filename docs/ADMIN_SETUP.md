@@ -34,7 +34,9 @@ with the matching email, set in `src/admin/username.ts`.
 
 Passwords can be changed from the **Account** page in the admin panel. A forgotten password
 can be reset from Supabase: open the user in **Authentication > Users** and send a password
-recovery email. To add an editor with a new username, add them to `src/admin/username.ts`
+recovery email. The link signs them in and opens the Account page, where they set a new
+password. For the link to reach the site, set **Authentication > URL Configuration > Site URL**
+to the live site address. To add an editor with a new username, add them to `src/admin/username.ts`
 and to the admins table; anyone can also sign in by typing their full email.
 
 ## 3. Cloudinary upload preset
