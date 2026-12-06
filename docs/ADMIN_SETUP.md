@@ -11,20 +11,33 @@ page says it is not connected.
    Pick a region close to Nigeria (for example West EU, London or Frankfurt) and keep the
    database password somewhere safe.
 2. Open **SQL Editor**, then **New query**. Paste the whole of `supabase/schema.sql`.
-   Before running it, check the email list near the top: every address there can edit the
-   site. Add a line for each extra editor, then press **Run**.
+   It already lists the two admins, **Adesoba** and **Olamide**. To add another editor later,
+   add a line with `<username>@example.com`, then press **Run**.
 3. Optional: run `supabase/seed.sql` the same way to store the current content in the
    database. The Overview page in the admin panel has a button that does the same.
 
 ## 2. Admin accounts
 
+Admins sign in with a username and password. Supabase stores each username as an address
+on `example.com`, a domain reserved for examples that never receives mail.
+
+| Username to type | Email to enter in Supabase |
+| --- | --- |
+| Adesoba | `adesoba@example.com` |
+| Olamide | `olamide@example.com` |
+
 1. Open **Authentication > Users > Add user > Create new user**.
-2. Enter the lecturer's email (the one in the admins list) and a password, and tick
-   **Auto Confirm User**. Repeat for any other editor.
+2. Enter the email from the table, choose a password, and tick **Auto Confirm User**.
+   Repeat for the second account. Usernames are not case sensitive.
 3. Open **Authentication > Sign In / Providers** and turn off **Allow new users to sign up**.
    Only the accounts you create can then sign in.
 
-Passwords can be changed later from the **Account** page in the admin panel.
+Passwords can be changed later from the **Account** page in the admin panel. A forgotten
+password cannot be reset by email, since these addresses receive no mail. Instead, delete the
+user in **Authentication > Users** and create it again with the same email and a new password.
+
+If Supabase ever refuses an `example.com` address, create the user with any real email
+instead, put that email in the admins table, and type the full email in the username box.
 
 ## 3. Cloudinary upload preset
 
@@ -57,7 +70,7 @@ the content but only signed-in admins to change it. Never put the **service_role
 
 ## 5. Use it
 
-Open `/#/admin`, sign in, and edit. Each page has a **Save changes** bar; nothing reaches the
+Open `/#/admin`, sign in with the username and password, and edit. Each page has a **Save changes** bar; nothing reaches the
 live site until you press it. Visitors see the changes the next time they load a page.
 
 ## Good to know

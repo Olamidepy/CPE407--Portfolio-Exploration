@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 
 import { supabase } from "../supabase";
+import { displayName } from "../username";
 import { Card, Label, PageTitle, btn, inputCls } from "../ui";
 
 export default function Account({ email }: { email?: string }) {
@@ -26,7 +27,7 @@ export default function Account({ email }: { email?: string }) {
 
   return (
     <>
-      <PageTitle title="Account" intro={`Signed in as ${email ?? ""}.`} />
+      <PageTitle title="Account" intro={`Signed in as ${displayName(email)}.`} />
       <Card title="Change password">
         <form onSubmit={change} className="grid max-w-md gap-4">
           <Label label="New password">

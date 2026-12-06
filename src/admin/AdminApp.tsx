@@ -7,6 +7,7 @@ import { hasSupabase } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { supabase } from "./supabase";
 import { DirtyCtx } from "./useEditor";
+import { displayName, toLoginEmail } from "./username";
 import { btn, inputCls } from "./ui";
 import Overview from "./pages/Overview";
 import Photos from "./pages/Photos";
@@ -59,7 +60,7 @@ function NotConfigured() {
 }
 
 function SignIn() {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -69,9 +70,9 @@ function SignIn() {
     if (!supabase) return;
     setBusy(true);
     setError("");
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    const { error } = await supabase.auth.signInWithPassword({ email: toLoginEmail(username), password });
     setBusy(false);
-    if (error) setError(error.message === "Invalid login credentials" ? "That email and password do not match." : error.message);
+    if (error) setError(error.message === "Invalid login credentials" ? "That username and password do not match." : error.message);
   }
 
   return (
@@ -81,8 +82,17 @@ function SignIn() {
         <h1 className="mt-10 text-2xl font-semibold text-white">Sign in</h1>
         <p className="mt-2 text-sm text-neutral-500">Manage the photos, text and publications on the site.</p>
         <label className="mt-8 block">
-          <span className="mb-1.5 block text-xs text-neutral-400">Email</span>
-          <input className={inputCls} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <span className="mb-1.5 block text-xs text-neutral-400">Username</span>
+          <input
+            className={inputCls}
+            type="text"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            required
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
         </label>
         <label className="mt-4 block">
           <span className="mb-1.5 block text-xs text-neutral-400">Password</span>
@@ -106,7 +116,7 @@ function NotAdmin({ email }: { email?: string }) {
       <Logo />
       <h1 className="mt-10 text-2xl font-semibold text-white">No admin access</h1>
       <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-        {email} is signed in but is not on the list of site admins. Add the address to the admins table in Supabase, then sign in again.
+        {displayName(email)} is signed in but is not on the list of site admins. Add the account to the admins table in Supabase, then sign in again.
       </p>
       <button type="button" className={cn(btn.ghost, "mt-8")} onClick={() => supabase?.auth.signOut()}>
         Sign out
@@ -153,7 +163,7 @@ function Shell({ email }: { email?: string }) {
             </Link>
             <div className="mt-6 flex-1 overflow-y-auto">{nav}</div>
             <div className="border-t border-white/[0.07] pt-4 text-xs text-neutral-500">
-              <p className="truncate px-2">{email}</p>
+              <p className="truncate px-2">Signed in as {displayName(email)}</p>
               <div className="mt-3 flex gap-2">
                 <a href="#/" target="_blank" rel="noopener" className={cn(btn.ghost, "flex-1 px-3 text-xs")}>
                   View site <ExternalLink className="size-3.5" />

@@ -14,9 +14,11 @@ create table if not exists public.admins (
   email text primary key
 );
 
--- Edit these addresses before running. Add one line per person who may edit the site.
+-- Admins sign in with a username. Each username is stored as <username>@example.com,
+-- so "Adesoba" is adesoba@example.com. Add one line per person who may edit the site.
 insert into public.admins (email) values
-  ('ocadesoba@gmail.com')
+  ('adesoba@example.com'),
+  ('olamide@example.com')
 on conflict do nothing;
 
 -- 3. True when the signed-in user's email is in the admins table.
